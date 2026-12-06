@@ -45,6 +45,12 @@ Additional notes:
 | Want to skip provisioning | Pre-set `wifi.ssid` / `wifi.password` in the config before flashing (see [Firmware versions](Firmware-EN#custom-compilation)) |
 | Changing Wi-Fi | If the device cannot reach the old network after a reboot it falls back to hotspot mode automatically; you can also re-provision via the ESPHome "Configure" dialog in HA |
 
+### Factory reset with BOOT
+
+With a v2.0 dual-core firmware build that supports this feature, wait for normal startup, then hold **BOOT for at least 10 seconds** and release it. The controller clears saved Wi-Fi credentials, fan states and local control settings, then restarts. With the default firmware, reconnect to the `ESP32-Fan-22810` hotspot to set up Wi-Fi again.
+
+RES (RST) resets the chip. Holding BOOT while pressing RES or applying power selects download mode for flashing.
+
 ## 2.3 Flashing the firmware
 
 ### Choose the firmware first

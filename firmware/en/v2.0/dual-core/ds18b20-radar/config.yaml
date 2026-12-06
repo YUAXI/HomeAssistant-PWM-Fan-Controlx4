@@ -468,7 +468,29 @@ interval:
 # ==========================================
 # Virtual radar presence entity
 # ==========================================
+button:
+  - platform: factory_reset
+    id: reset_preferences
+    internal: true
+
 binary_sensor:
+  - platform: gpio
+    id: boot_button
+    internal: true
+    pin:
+      number: GPIO0
+      mode: INPUT_PULLUP
+      inverted: true
+      ignore_strapping_warning: true
+    filters:
+      - delayed_on_off: 20ms
+    on_multi_click:
+      - timing:
+          - ON for at least 10s
+          - OFF for at least 50ms
+        then:
+          - button.press: reset_preferences
+
   - platform: template
     name: "Radar Target Detected"
     id: radar_target

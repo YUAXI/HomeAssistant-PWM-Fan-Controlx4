@@ -175,6 +175,12 @@ After startup, the device creates an open Wi-Fi hotspot named `ESP32-Fan-22810`:
 
 To skip first-time setup, set `wifi.ssid` and `wifi.password` in the configuration file before flashing.
 
+#### Factory reset with BOOT
+
+With a v2.0 dual-core firmware build that supports this feature, let the controller start normally, then **hold BOOT for at least 10 seconds and release it**. The controller clears saved Wi-Fi credentials, fan states and local control settings, then restarts. With the default firmware, reconnect to the `ESP32-Fan-22810` hotspot to set up Wi-Fi again.
+
+RES (RST) resets the chip. Holding BOOT while pressing RES or applying power selects download mode for flashing.
+
 ### 2.3 Flash the Firmware
 
 Connect the device to a computer with a Type-C cable, select the firmware matching the hardware, and flash it with the ESPHome flashing tool or `esptool` — flash the very same `.bin` to every device. Once the device is online, use `.firmware.ota.bin` for remote updates and point the OTA target at that device's own IP or hostname.
