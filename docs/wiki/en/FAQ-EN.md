@@ -121,6 +121,8 @@ In `esp32pwm22810-a1b2c3`, `a1b2c3` is the last 3 bytes of this device's MAC add
 
 ### How do I restore factory settings?
 
+On a v2.0 dual-core build that supports this feature, wait for normal startup, then **hold BOOT for at least 10 seconds and release it**. The controller clears saved Wi-Fi credentials, fan states and control settings, then restarts. With the default firmware, reconnect to the `ESP32-Fan-22810` hotspot to set up Wi-Fi again. Keep the board powered throughout. Pressing RES (RST) while holding BOOT selects download mode. See [Getting started](Getting-Started-EN#factory-reset-with-boot).
+
 | Method | Effect |
 |:-----|:-----|
 | Delete the ESPHome entry in HA and re-add it | Resets only the HA side; the device is unchanged |
