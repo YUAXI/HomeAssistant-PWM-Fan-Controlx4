@@ -402,6 +402,7 @@ Additional v2.0 interfaces:
 
 | Date | Changes |
 |:-----|:--------|
+| 2026-12-06 | Added factory reset to the v2.0 dual-core firmware. After startup, hold BOOT for at least 10 seconds and release it to clear saved Wi-Fi credentials, fan states and local control settings. The controller then restarts. |
 | 2026-11-15 | The **entire v1.0 line** (dual-core and single-core) was archived to `firmware/*/archive/v1.0/`; Releases now contain only the v2.0 dual-core builds (6 artifacts: 3 variants × 2 languages). |
 | 2026-11-14 | v2.0 firmware is now built for **dual-core** operation (all controllers sold after 2026-11-12 are dual-core); single-core builds were moved to `firmware/*/archive/` and are no longer published as release artifacts. Added the Tindie purchase link for the assembled controller. |
 | 2026-11-14 | English-first release: pure-English firmware configs for every variant in `firmware/en/`, Chinese originals moved to `firmware/zh/`, and English promoted to the primary repository language (`readme.md`). |
