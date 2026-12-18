@@ -105,7 +105,7 @@ Full behaviour table:
 | Middle range | No intervention | Linear speed control | Keep current state |
 | ≥ T-Max | No intervention | Runs at `F-Max` | Keep current state |
 
-![Temperature vs. fan speed](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/diagrams/speed-chart.png)
+![Temperature vs. fan speed](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/diagrams/speed-chart-en.png)
 
 ## A common pitfall: `F-Min = 0`
 

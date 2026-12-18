@@ -297,7 +297,7 @@ action:
         {% endif %}
 ```
 
-![温度与风速关系](./docs/images/diagrams/speed-chart.png)
+![温度与风速关系](./docs/images/diagrams/speed-chart-zh.png)
 
 常见温度源示例：
 

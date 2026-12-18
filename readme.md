@@ -308,7 +308,7 @@ action:
         {% endif %}
 ```
 
-![Temperature vs. Speed](./docs/images/diagrams/speed-chart.png)
+![Temperature vs. Speed](./docs/images/diagrams/speed-chart-en.png)
 
 Common temperature source examples:
 

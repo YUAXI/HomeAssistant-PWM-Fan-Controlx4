@@ -105,7 +105,7 @@ auto calculate_speed = [](float current_t, float t_min, float t_max, float f_min
 | 中间区间 | 不干预 | 线性调速 | 保持当前状态 |
 | ≥ T-Max | 不干预 | `F-Max` 运行 | 保持当前状态 |
 
-![温度与风速关系](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/diagrams/speed-chart.png)
+![温度与风速关系](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/diagrams/speed-chart-zh.png)
 
 ## 一个容易踩的坑：`F-Min = 0`
 
