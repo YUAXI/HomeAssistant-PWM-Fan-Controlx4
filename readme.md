@@ -399,7 +399,7 @@ Additional v2.0 interfaces:
 |:-----|:--------|
 | 2026-12-06 | Added factory reset to the v2.0 dual-core firmware. After startup, hold BOOT for at least 10 seconds and release it to clear saved Wi-Fi credentials, fan states and local control settings. The controller then restarts. |
 | 2026-11-15 | The **entire v1.0 line** (dual-core and single-core) was archived to `firmware/*/archive/v1.0/`; Releases now contain only the v2.0 dual-core builds (6 artifacts: 3 variants × 2 languages). |
-| 2026-11-14 | v2.0 firmware is now built for **dual-core** operation (all controllers sold after 2026-11-12 are dual-core); single-core builds were moved to `firmware/*/archive/` and are no longer published as release artifacts. Added the Tindie purchase link for the assembled controller. |
+| 2026-11-14 | v2.0 firmware is now built for **dual-core** operation (all controllers sold after 2026-11-12 are dual-core); single-core builds were moved to `firmware/*/archive/` and are no longer published as release artifacts. |
 | 2026-11-14 | English-first release: pure-English firmware configs for every variant in `firmware/en/`, Chinese originals moved to `firmware/zh/`, and English promoted to the primary repository language (`readme.md`). |
 | 2026-11-09 | Added a bilingual wiki (`docs/wiki/`): quick start, firmware, entity reference, temperature control, mmWave radar, HTTP API, HA automations, hardware, troubleshooting, FAQ, development guide, and changelog. |
 | 2026-10-14 | Firmware now enables `name_add_mac_suffix`: one binary can be flashed to many devices and each one is added to HA separately instead of overwriting the previous device. |
@@ -409,20 +409,6 @@ Additional v2.0 interfaces:
 | v2.0 | Added DS18B20 temperature control, the mmWave radar firmware, and the v2.0 hardware design. |
 | v1.0 | Added the Web UI, HTTP REST API, and diagnostic entities. |
 
-## 8. Support and License
-
-Purchasing the assembled controller:
-[**ESP32 4-Channel PWM Fan Controller on Tindie**](https://www.tindie.com/products/esphome-fan-controllers/esp32-4-channel-pwm-fan-controller-homeassistant/)
-
-Community group QR codes are no longer maintained.
-
-<div style="text-align: center;">
-  <table>
-    <tr>
-      <td width="50%" style="padding: 10px;"><img src="./docs/images/donations/wechat.jpg" width="220" alt="WeChat donation"/><p><small>WeChat Pay</small></p></td>
-      <td width="50%" style="padding: 10px;"><img src="./docs/images/donations/alipay.jpg" width="220" alt="Alipay donation"/><p><small>Alipay</small></p></td>
-    </tr>
-  </table>
-</div>
+## 8. License
 
 This project is licensed under the [MIT License](./LICENSE).

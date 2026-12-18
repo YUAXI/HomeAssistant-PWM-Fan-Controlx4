@@ -33,7 +33,7 @@ This page records behaviour changes to the firmware and hardware. **Entries mark
 | Date | Change |
 |:-----|:-----|
 | 2026-11-15 | Wiki updated for the v1.0 archive: the English and Chinese pages now list three active v2.0 builds, six release artifacts and the `firmware/*/archive/v1.0/` paths. |
-| 2026-11-14 | Wiki updated for the dual-core change: the English pages now document the active dual-core paths, the archived single-core builds, the 8-artifact release set and the 8-entry CI matrix; a Tindie purchase link was added near the top of `readme.md`. |
+| 2026-11-14 | Wiki updated for the dual-core change: the English pages now document the active dual-core paths, the archived single-core builds, the 8-artifact release set and the 8-entry CI matrix. |
 | 2026-11-14 | English promoted to the **primary repository language** (`readme.md`; the Chinese README became `README_ZH.md`). The English wiki was rewritten for the English firmware entity names, the `firmware/en/` + `firmware/zh/` layout and the 10-build release pipeline of the time, and the Chinese wiki was updated in parallel for the same layout. |
 | 2026-11-09 | Added a bilingual Chinese/English Wiki (`docs/wiki/`, 13 pages × 2 languages); added a documentation index to the README; provided `scripts/sync-wiki.ps1` / `scripts/sync-wiki.sh` for one-command publishing to the GitHub Wiki. |
 

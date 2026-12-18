@@ -11,7 +11,7 @@ HomeAssistant-PWM-Fan-Controlx4/
 ├── LICENSE                         # MIT
 ├── .github/workflows/build.yml     # 6 个构建矩阵（3 个当前版本 × 2 种语言）+ 自动 Release
 ├── docs/
-│   ├── images/                     # 图片资源（硬件照、截图、图表、捐赠码）
+│   ├── images/                     # 图片资源（硬件照、截图、图表）
 │   └── wiki/                       # 本 Wiki 源文件（zh/ en/ + 同步脚本）
 ├── firmware/
 │   ├── README.md                   # 固件总目录：中英对照与编译命令

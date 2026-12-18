@@ -386,7 +386,7 @@ v2.0 额外接口：
 |:-----|:---------|
 | 2026-12-06 | v2.0 双核固件新增恢复出厂设置功能。设备正常启动后，长按 BOOT 至少 10 秒再松开，即可清除已保存的 Wi-Fi 凭据、风扇状态和本机控制参数，并自动重启。 |
 | 2026-11-15 | **整个 v1.0 系列**（双核与单核）归档到 `firmware/*/archive/v1.0/`；Release 只保留 v2.0 双核固件（3 个版本 × 2 种语言 = 6 个产物）。 |
-| 2026-11-14 | v2.0 固件改为**双核构建**（2026-11-12 之后售卖的成品全部为双核）；单核构建移至 `firmware/*/archive/`，不再作为 Release 产物发布；README 顶部新增 Tindie 成品购买链接。 |
+| 2026-11-14 | v2.0 固件改为**双核构建**（2026-11-12 之后售卖的成品全部为双核）；单核构建移至 `firmware/*/archive/`，不再作为 Release 产物发布。 |
 | 2026-11-14 | 英文优先发布：新增各版本纯英文固件（`firmware/en/`），中文固件移至 `firmware/zh/`；仓库首选语言改为英文（`readme.md`），中文版更名为 `README_ZH.md`。 |
 | 2026-11-09 | 新增中英双语 Wiki 文档（`docs/wiki/`）：快速上手、固件版本、实体参考、温度控制、毫米波雷达、HTTP API、HA 自动化、硬件资料、故障排查、FAQ、开发指南与更新记录。 |
 | 2026-10-14 | 固件启用 `name_add_mac_suffix`：同一份固件可刷多台设备，在 HA 中分别接入而不再互相覆盖。 |
@@ -396,19 +396,6 @@ v2.0 额外接口：
 | v2.0 | 增加 DS18B20 温度控制、毫米波雷达固件和 v2.0 硬件设计。 |
 | v1.0 | 提供 Web 界面、HTTP REST API 和诊断实体。 |
 
-## 8. 支持与许可证
-
-购买成品：[**Tindie — ESP32 4 路 PWM 风扇控制器**](https://www.tindie.com/products/esphome-fan-controllers/esp32-4-channel-pwm-fan-controller-homeassistant/)
-
-交流群二维码不再维护。
-
-<div style="text-align: center;">
-  <table>
-    <tr>
-      <td width="50%" style="padding: 10px;"><img src="./docs/images/donations/wechat.jpg" width="220" alt="微信打赏"/><p><small>微信</small></p></td>
-      <td width="50%" style="padding: 10px;"><img src="./docs/images/donations/alipay.jpg" width="220" alt="支付宝打赏"/><p><small>支付宝</small></p></td>
-    </tr>
-  </table>
-</div>
+## 8. 许可证
 
 本项目采用 [MIT License](./LICENSE) 开源许可证。

@@ -33,7 +33,7 @@
 | 日期 | 变更 |
 |:-----|:-----|
 | 2026-11-15 | Wiki 同步 v1.0 归档：版本矩阵、决策树、Release 产物（6 个构建 / 18 个 bin）、CI 矩阵（6 项）与编译路径更新为「仅 v2.0 双核 + v1.0/单核归档」。 |
-| 2026-11-14 | Wiki 同步双核化改动：中文页的版本矩阵、选型决策树、Release 产物（8 个构建 / 24 个 bin）、CI 矩阵（8 项）、编译路径全部改为 `firmware/*/v2.0/dual-core/...`，并新增归档构建小节；`readme.md` 顶部增加 Tindie 购买链接。 |
+| 2026-11-14 | Wiki 同步双核化改动：中文页的版本矩阵、选型决策树、Release 产物（8 个构建 / 24 个 bin）、CI 矩阵（8 项）、编译路径全部改为 `firmware/*/v2.0/dual-core/...`，并新增归档构建小节。 |
 | 2026-11-14 | 英文升为仓库首选语言：`readme.md` 改为英文主文档，中文版更名为 `README_ZH.md`；固件配置按语言拆分为 `firmware/en/` 与 `firmware/zh/`；本 Wiki 中文页同步更新固件路径与中英双版本 Release 对照表。 |
 | 2026-11-09 | 新增中英双语 Wiki（`docs/wiki/`，13 个页面 × 2 种语言）；README 增加文档索引；提供 `scripts/sync-wiki.ps1` / `scripts/sync-wiki.sh` 一键发布到 GitHub Wiki。 |
 

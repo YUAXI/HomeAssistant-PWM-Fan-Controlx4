@@ -11,7 +11,7 @@ HomeAssistant-PWM-Fan-Controlx4/
 ├── LICENSE                         # MIT
 ├── .github/workflows/build.yml     # 6-build matrix (3 active variants × 2 languages) + automatic Release
 ├── docs/
-│   ├── images/                     # image assets (hardware photos, screenshots, diagrams, donation QR)
+│   ├── images/                     # image assets (hardware photos, screenshots, diagrams)
 │   └── wiki/                       # source files for this Wiki (zh/ en/ + sync script)
 ├── firmware/
 │   ├── README.md                   # firmware catalogue: active vs archived, build commands
