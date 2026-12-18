@@ -11,16 +11,11 @@
 
 An ESPHome-based 4-channel PWM fan controller with Home Assistant integration, a Web control panel, and an HTTP REST API. Each fan can be controlled and monitored independently. The v2.0 firmware also supports DS18B20 temperature control and LD2402G mmWave radar expansion.
 
-<div style="text-align: center;">
-  <table>
-    <tr>
-      <td width="25%" style="padding: 10px;"><img src="./docs/images/hardware/pcb.jpg" width="450" alt="PCB board"/></td>
-      <td width="25%" style="padding: 10px;"><img src="./docs/images/hardware/physical.jpg" width="450" alt="Test setup"/></td>
-      <td width="25%" style="padding: 10px;"><img src="./docs/images/screenshots/ha01.png" width="250" alt="Home Assistant control interface"/></td>
-      <td width="25%" style="padding: 10px;"><img src="./docs/images/screenshots/ha02.png" width="250" alt="Home Assistant device diagnostics"/></td>
-    </tr>
-  </table>
-</div>
+<p align="center">
+  <a href="./docs/images/product/en/product-overview.png"><img src="./docs/images/product/en/product-overview.png" width="32%" alt="Four-channel PWM fan controller"/></a>
+  <a href="./docs/images/product/en/home-assistant.png"><img src="./docs/images/product/en/home-assistant.png" width="32%" alt="Fan switches and RPM readings in Home Assistant"/></a>
+  <a href="./docs/images/product/en/custom-firmware.png"><img src="./docs/images/product/en/custom-firmware.png" width="32%" alt="Custom fan curves and I/O expansion"/></a>
+</p>
 
 <p align="center">
   <img src="./docs/images/hardware/interface-map-en.webp" width="900" alt="ESP32 4-channel PWM fan controller interface map"/>

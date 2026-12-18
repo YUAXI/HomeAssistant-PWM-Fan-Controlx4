@@ -7,16 +7,11 @@
 
 一个基于 ESPHome 的 4 路 PWM 风扇控制器，支持 Home Assistant、Web 控制面板和 HTTP REST API。每路风扇都可以独立开关、调速和读取转速；v2.0 固件还支持 DS18B20 温度控制及 LD2402G 毫米波雷达扩展。
 
-<div style="text-align: center;">
-  <table>
-    <tr>
-      <td width="25%" style="padding: 10px;"><img src="./docs/images/hardware/pcb.jpg" width="450" alt="PCB 实物图"/></td>
-      <td width="25%" style="padding: 10px;"><img src="./docs/images/hardware/physical.jpg" width="450" alt="测试图"/></td>
-      <td width="25%" style="padding: 10px;"><img src="./docs/images/screenshots/ha01.png" width="250" alt="Home Assistant 控制界面"/></td>
-      <td width="25%" style="padding: 10px;"><img src="./docs/images/screenshots/ha02.png" width="250" alt="Home Assistant 设备诊断信息"/></td>
-    </tr>
-  </table>
-</div>
+<p align="center">
+  <a href="./docs/images/product/zh/product-overview.png"><img src="./docs/images/product/zh/product-overview.png" width="32%" alt="四路 PWM 风扇控制器"/></a>
+  <a href="./docs/images/product/zh/home-assistant.png"><img src="./docs/images/product/zh/home-assistant.png" width="32%" alt="Home Assistant 独立开关与转速监测"/></a>
+  <a href="./docs/images/product/zh/custom-firmware.png"><img src="./docs/images/product/zh/custom-firmware.png" width="32%" alt="自定义温控曲线与扩展接口"/></a>
+</p>
 
 <p align="center">
   <img src="./docs/images/hardware/interface-map-zh.webp" width="900" alt="ESP32 4 路 PWM 风扇控制器接口分布图"/>
