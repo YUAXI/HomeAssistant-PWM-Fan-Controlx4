@@ -385,6 +385,12 @@ v2.0 额外接口：
 | 日期 | 更新内容 |
 |:-----|:---------|
 | 2026-12-06 | v2.0 双核固件新增恢复出厂设置功能。设备正常启动后，长按 BOOT 至少 10 秒再松开，即可清除已保存的 Wi-Fi 凭据、风扇状态和本机控制参数，并自动重启。 |
+
+<details>
+<summary>查看历史更新</summary>
+
+| 日期 | 更新内容 |
+|:-----|:---------|
 | 2026-11-15 | **整个 v1.0 系列**（双核与单核）归档到 `firmware/*/archive/v1.0/`；Release 只保留 v2.0 双核固件（3 个版本 × 2 种语言 = 6 个产物）。 |
 | 2026-11-14 | v2.0 固件改为**双核构建**（2026-11-12 之后售卖的成品全部为双核）；单核构建移至 `firmware/*/archive/`，不再作为 Release 产物发布。 |
 | 2026-11-14 | 英文优先发布：新增各版本纯英文固件（`firmware/en/`），中文固件移至 `firmware/zh/`；仓库首选语言改为英文（`readme.md`），中文版更名为 `README_ZH.md`。 |
@@ -396,6 +402,17 @@ v2.0 额外接口：
 | v2.0 | 增加 DS18B20 温度控制、毫米波雷达固件和 v2.0 硬件设计。 |
 | v1.0 | 提供 Web 界面、HTTP REST API 和诊断实体。 |
 
+</details>
+
 ## 8. 许可证
 
 本项目采用 [MIT License](./LICENSE) 开源许可证。
+
+## 9. GitHub Star 增长趋势
+
+<a href="https://www.star-history.com/#YUAXI/HomeAssistant-PWM-Fan-Controlx4&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=YUAXI/HomeAssistant-PWM-Fan-Controlx4&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=YUAXI/HomeAssistant-PWM-Fan-Controlx4&amp;type=Date" alt="GitHub Star 累计数量随时间的变化">
+  </picture>
+</a>
