@@ -8,7 +8,7 @@
 HomeAssistant-PWM-Fan-Controlx4/
 ├── readme.md                       # English overview (primary, user-facing)
 ├── README_ZH.md                    # Chinese overview
-├── LICENSE                         # MIT
+├── LICENSE                         # CC BY-NC-SA 4.0 for hardware and docs, MIT for software
 ├── .github/workflows/build.yml     # 6-build matrix (3 active variants × 2 languages) + automatic Release
 ├── docs/
 │   ├── images/                     # image assets (hardware photos, screenshots, diagrams)

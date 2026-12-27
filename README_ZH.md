@@ -2,9 +2,6 @@
 
 <p align="center"><a href="readme.md">English</a> · <a href="README_ZH.md">中文</a></p>
 
-
-> **本仓库以英文为首选语言。** 固件配置以英文版（[`firmware/en/`](./firmware/en/)）为准，中文版（[`firmware/zh/`](./firmware/zh/)）功能完全一致，仅实体名称不同。英文文档见 [`readme.md`](./readme.md)。
-
 一个基于 ESPHome 的 4 路 PWM 风扇控制器，支持 Home Assistant、Web 控制面板和 HTTP REST API。每路风扇都可以独立开关、调速和读取转速；v2.0 固件还支持 DS18B20 温度控制及 LD2402G 毫米波雷达扩展。
 
 <p align="center">
@@ -406,7 +403,14 @@ v2.0 额外接口：
 
 ## 8. 许可证
 
-本项目采用 [MIT License](./LICENSE) 开源许可证。
+我们希望通过这次调整支持个人玩家自由 DIY，同时避免有人在未署名或未经授权的情况下，直接使用硬件图纸和外壳设计量产转售。
+
+- **硬件与文档** — [硬件设计](./hardware/LICENSE)、[文档](./docs/LICENSE)和根目录的两份 README 采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode)（署名-非商业性使用-相同方式共享 4.0 国际）。欢迎个人 DIY 和非商业性修改与分享。分享时请保留 YUAXI (CoolMaker Lab) 署名，附上协议链接并注明改动，修改版须以相同方式共享。未经另行授权，不得商用。
+- **固件与软件** — [固件](./firmware/LICENSE)、[脚本](./scripts/LICENSE)、[构建工作流](./.github/workflows/LICENSE)及根目录的 Git 配置文件采用 MIT License，允许商用。分发软件副本或其实质性部分时，须保留版权声明和许可声明。
+
+在引入[拆分授权](./LICENSE)的提交之前，已按 MIT 发布的旧版本仍沿用原 MIT 条款。自该提交起，新版本及后续更新适用上述拆分协议。
+
+如需硬件商业授权，请联系 [yuaxi0806@gmail.com](mailto:yuaxi0806@gmail.com)。
 
 ## 9. GitHub Star 增长趋势
 

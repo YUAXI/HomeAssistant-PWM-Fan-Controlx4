@@ -149,7 +149,9 @@ The repository provides 3D-printed parts for v1.0 / v2.0 (STEP + SolidWorks sour
 
 ### Can I use it commercially?
 
-The code and hardware design are released under the [MIT License](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/LICENSE), which allows commercial use, modification, and redistribution as long as the copyright notice is kept.
+The MIT License allows commercial use of the firmware, scripts and build workflows. Keep the copyright and permission notices in copies or substantial portions of the software.
+
+Hardware designs and documentation use CC BY-NC-SA 4.0. Commercial use requires separate permission. For commercial hardware licensing, contact [yuaxi0806@gmail.com](mailto:yuaxi0806@gmail.com). See the [license overview](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/LICENSE) for details, including the terms for earlier versions.
 
 ## Extending
 

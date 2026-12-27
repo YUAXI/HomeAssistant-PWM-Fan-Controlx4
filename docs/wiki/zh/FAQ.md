@@ -154,7 +154,9 @@ mqtt:
 
 ### 可以商用吗？
 
-代码与硬件设计采用 [MIT License](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/LICENSE)，允许商用、修改、再发布，保留版权声明即可。
+固件、脚本和构建工作流采用 MIT License，允许商用。分发软件副本或其实质性部分时，须保留版权声明和许可声明。
+
+硬件设计与文档采用 CC BY-NC-SA 4.0，未经另行授权不得商用。如需硬件商业授权，请联系 [yuaxi0806@gmail.com](mailto:yuaxi0806@gmail.com)。各目录及历史版本的适用条款见[许可总览](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/LICENSE)。
 
 ## 扩展
 

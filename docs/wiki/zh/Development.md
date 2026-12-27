@@ -8,7 +8,7 @@
 HomeAssistant-PWM-Fan-Controlx4/
 ├── readme.md                       # 英文总览（仓库主文档 / 主 README）
 ├── README_ZH.md                    # 中文总览（原 readme.md）
-├── LICENSE                         # MIT
+├── LICENSE                         # 硬件与文档采用 CC BY-NC-SA 4.0，软件采用 MIT
 ├── .github/workflows/build.yml     # 6 个构建矩阵（3 个当前版本 × 2 种语言）+ 自动 Release
 ├── docs/
 │   ├── images/                     # 图片资源（硬件照、截图、图表）

@@ -2,13 +2,6 @@
 
 <p align="center"><a href="readme.md">English</a> · <a href="README_ZH.md">中文</a></p>
 
-
-> **English is the primary language of this repository.** Firmware configurations
-> are maintained in English first ([`firmware/en/`](./firmware/en/)), with a
-> functionally identical Chinese edition in [`firmware/zh/`](./firmware/zh/).
-> Documentation is English-first too; the Chinese editions live in
-> [`README_ZH.md`](./README_ZH.md) and [`docs/wiki/zh/`](./docs/wiki/zh/Home.md).
-
 An ESPHome-based 4-channel PWM fan controller with Home Assistant integration, a Web control panel, and an HTTP REST API. Each fan can be controlled and monitored independently. The v2.0 firmware also supports DS18B20 temperature control and LD2402G mmWave radar expansion.
 
 <p align="center">
@@ -419,7 +412,14 @@ Additional v2.0 interfaces:
 
 ## 8. License
 
-This project is licensed under the [MIT License](./LICENSE).
+We want hobbyists to feel free to build and modify their own controllers while discouraging anyone from using our board and enclosure designs to mass-produce and sell units without credit or permission.
+
+- **Hardware and documentation** — [Hardware designs](./hardware/LICENSE), [documentation](./docs/LICENSE) and both root READMEs use [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode). Personal DIY builds and noncommercial modifications are welcome. When sharing, credit YUAXI (CoolMaker Lab), link to the license and note any changes. Share adaptations under the same terms. Commercial use requires separate permission.
+- **Firmware and software** — [Firmware](./firmware/LICENSE), [scripts](./scripts/LICENSE), [build workflows](./.github/workflows/LICENSE) and the root Git configuration files use the MIT License. Commercial use is allowed. Keep the copyright and permission notices in copies or substantial portions of the software.
+
+Versions released under MIT before the commit introducing this [license split](./LICENSE) retain their original MIT terms. The split applies from that commit onward.
+
+For commercial hardware licensing, contact [yuaxi0806@gmail.com](mailto:yuaxi0806@gmail.com).
 
 ## 9. GitHub Star History
 

@@ -1,21 +1,43 @@
-MIT License
+HomeAssistant-PWM-Fan-Controlx4 licensing overview
+================================================
 
-Copyright (c) 2024 HomeAssistant-PWM-Fan-Controlx4
+Hardware and documentation — CC BY-NC-SA 4.0
+---------------------------------------------
+Copyright (c) 2026 YUAXI (CoolMaker Lab)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+license covers the following materials.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+- hardware/ including PCB projects, Gerber files, bills of materials,
+  enclosure models, STEP files and SolidWorks sources
+- docs/ including Wiki pages, images and diagrams
+- readme.md and README_ZH.md at the repository root
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Personal DIY builds and noncommercial copying, modification and sharing
+are welcome. When sharing, credit YUAXI (CoolMaker Lab), retain the notices,
+link to the license and indicate any changes. Share adaptations under the
+same license or another license permitted by its ShareAlike terms.
+
+Commercial use requires separate permission. For commercial hardware
+licensing, contact yuaxi0806@gmail.com.
+
+See hardware/LICENSE and docs/LICENSE for summaries and the full terms at
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Firmware and software — MIT License
+------------------------------------
+Copyright (c) 2026 YUAXI
+
+The MIT License applies to firmware/ (including archived configurations),
+scripts/, .github/workflows/ and the root .gitattributes and .gitignore files.
+Commercial use is allowed. Include the copyright and permission notices
+in all copies or substantial portions of the software.
+
+The full MIT text is in firmware/LICENSE, scripts/LICENSE and
+.github/workflows/LICENSE.
+
+Version history
+---------------
+Versions released under the MIT License before the commit introducing this
+split remain available under their original MIT terms. The split described
+above applies starting with that commit and to all subsequent updates.
