@@ -2,7 +2,11 @@
 
 [← 首页](Home) · **中文** · [English](Changelog-EN)
 
-本页记录固件与硬件的行为变更。**标记 ⚠️ 的条目会改变设备在 Home Assistant 中的表现，升级前请阅读。**
+本页记录软件、固件与硬件的更新。**标记 ⚠️ 的条目会改变设备在 Home Assistant 中的表现，升级前请阅读。**
+
+## Windows 软件
+
+**2026-12-27** — 发布 [FanControl 插件](FanControl)，支持四路 PWM 独立调速、转速配对和 DS18B20 温度读取。
 
 ## 固件
 

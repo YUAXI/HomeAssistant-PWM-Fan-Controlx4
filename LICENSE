@@ -29,7 +29,7 @@ Firmware and software — MIT License
 Copyright (c) 2026 YUAXI
 
 The MIT License applies to firmware/ (including archived configurations),
-scripts/, .github/workflows/ and the root .gitattributes and .gitignore files.
+scripts/, fancontrol/, .github/workflows/ and the root .gitattributes and .gitignore files.
 Commercial use is allowed. Include the copyright and permission notices
 in all copies or substantial portions of the software.
 

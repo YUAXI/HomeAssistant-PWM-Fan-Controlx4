@@ -2,7 +2,11 @@
 
 [← Home](Home-EN) · [中文](Changelog) · **English**
 
-This page records behaviour changes to the firmware and hardware. **Entries marked ⚠️ change how the device behaves in Home Assistant — read them before upgrading.**
+This page covers software, firmware and hardware updates. **Entries marked ⚠️ change how the device behaves in Home Assistant — read them before upgrading.**
+
+## Windows software
+
+**2026-12-27** — Released the [FanControl plugin](FanControl-EN) with four independent PWM controls, paired RPM readings and optional DS18B20 temperatures.
 
 ## Firmware
 

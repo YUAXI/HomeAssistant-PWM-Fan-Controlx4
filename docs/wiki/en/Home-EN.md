@@ -14,7 +14,7 @@
 | Fan channels | 4, independent PWM (25 kHz) + independent power switch + independent RPM input |
 | Speed range | 1%–100% (`speed_count: 100`), supports stopping a fan by cutting its power completely |
 | Power supply | DC 12V / 2A or more (recommended); Type-C 5V only for flashing and debugging |
-| Control entry points | Home Assistant (ESPHome integration), browser web panel, HTTP REST API |
+| Control entry points | [FanControl for Windows](FanControl-EN), Home Assistant (ESPHome integration), browser web panel, HTTP REST API |
 | Expansion | DS18B20 1-Wire temperature bus (up to 4), LD2402G 24 GHz radar, BLE Proxy |
 | Local closed loop | The v2.0 DS18B20 firmware has a built-in temperature-control algorithm, so it runs autonomously after a power cut or without network access |
 
@@ -28,6 +28,7 @@
 | [Temperature control](Temperature-Control-EN) | DS18B20 wiring, 1-Wire index, linear speed algorithm, parameter tuning, abnormal behaviour |
 | [mmWave radar](Radar-EN) | LD2402G wiring and serial protocol, anti-interference algorithm, distance-threshold tuning, automation examples |
 | [HTTP API](HTTP-API-EN) | Complete REST endpoint set, ASCII entity names with `%20` for spaces, curl / Python / PowerShell examples, SSE event stream |
+| [FanControl for Windows](FanControl-EN) | Download the plugin, configure four PWM channels, assign curves and restore local control |
 | [Home Assistant](Home-Assistant-EN) | Adding the integration, entity polish, dashboard cards, automation templates (temperature control / silent mode / alerts) |
 | [Hardware](Hardware-EN) | Full GPIO table, power tree, key components, connector silkscreen, mechanical parts and assembly notes |
 | [Troubleshooting](Troubleshooting-EN) | Symptom-based diagnosis: won't boot, won't come online, fan not spinning, RPM reads 0, radar false alarms, OTA failure |

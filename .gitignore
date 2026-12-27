@@ -2,6 +2,9 @@
 **/.esphome/
 dist/
 build/
+fancontrol/**/bin/
+fancontrol/**/obj/
+fancontrol/**/FanControl.ESPHome.json
 
 # ESPHome regenerates a per-config .gitignore; the rules above already cover it
 firmware/**/.gitignore

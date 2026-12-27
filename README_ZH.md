@@ -18,6 +18,8 @@
 
 ## 文档与 Wiki
 
+**Windows 版 FanControl** · [下载插件 ZIP](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/fancontrol/downloads/FanControl.ESPHome.zip) · [安装指南](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/wiki/FanControl) · [源码与测试](./fancontrol/)
+
 除本 README 外，项目还提供一套完整的中英双语 Wiki：
 
 | 主题 | 中文 | English |
@@ -29,6 +31,7 @@
 | 温度控制 | [温度控制](./docs/wiki/zh/Temperature-Control.md) | [Temperature control](./docs/wiki/en/Temperature-Control-EN.md) |
 | 毫米波雷达 | [毫米波雷达](./docs/wiki/zh/Radar.md) | [mmWave radar](./docs/wiki/en/Radar-EN.md) |
 | HTTP API | [HTTP API](./docs/wiki/zh/HTTP-API.md) | [HTTP API](./docs/wiki/en/HTTP-API-EN.md) |
+| Windows 风扇控制 | [FanControl 接入](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/wiki/FanControl) | [FanControl setup](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/wiki/FanControl-EN) |
 | HA 集成与自动化 | [Home Assistant](./docs/wiki/zh/Home-Assistant.md) | [Home Assistant](./docs/wiki/en/Home-Assistant-EN.md) |
 | 硬件资料 | [硬件资料](./docs/wiki/zh/Hardware.md) | [Hardware](./docs/wiki/en/Hardware-EN.md) |
 | 故障排查 | [故障排查](./docs/wiki/zh/Troubleshooting.md) | [Troubleshooting](./docs/wiki/en/Troubleshooting-EN.md) |
@@ -72,6 +75,7 @@
 | 完全断电停转 | ✅ | ✅ | ✅ |
 | 实时转速显示 | ✅ | ✅ | ✅ |
 | Web 界面 / HTTP API | ✅ | ✅ | ✅ |
+| Windows FanControl 插件 | ✅ | ✅ | ✅ |
 | 诊断实体 | ✅ | ✅ | ✅ |
 | 蓝牙代理 | ✅ | ✅ | ✅ |
 | DS18B20 温度控制 | - | ✅ | ✅ |
@@ -197,6 +201,16 @@ RES（RST）用于硬件复位。按住 BOOT 时按 RES 或重新上电会进入
 每台设备的名字都带自己的 MAC 后缀，因此可以按同样步骤重复添加任意多台控制器：在 **设置 → 设备与服务** 中选中自动发现的那台 `ESP32 PWM 22810 xxxxxx`，输入同一个 API 加密密钥即可，多台设备会作为独立条目并存。
 
 如果之前已经用重名固件接入过某台设备，请先删除那条旧条目（**设置 → 设备与服务 → ESPHome → 删除**），再重新添加。设备名后缀就是该设备 MAC 地址的最后 3 字节，可与路由器 DHCP 列表或设备页面核对，避免认错设备。
+
+### 2.7 使用 Windows FanControl 调速
+
+[FanControl](https://github.com/Rem0o/FanControl.Releases) 插件通过局域网独立控制四路风扇并回读对应转速。三款 v2.0 固件都能用 CPU 或 GPU 温度曲线调速，温控版和雷达版还可读取最多四个 DS18B20 探头。已在 FanControl V291（.NET 10）上测试。
+
+1. 从托盘退出 FanControl。[下载并解压插件包](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/fancontrol/downloads/FanControl.ESPHome.zip)，将 `FanControl.ESPHome.dll` 放入 FanControl 安装目录下的 `Plugins` 文件夹。
+2. 将示例 JSON 复制为 `Configurations/FanControl.ESPHome.json`。`Host` 填控制板 IP，`Language` 按固件语言填 `zh` 或 `en`。Basic 版还需将 `TemperatureSensors` 改为 `false`。
+3. 重启后在 **设置 → 插件** 确认出现 **ESPHome PWM x4**，再给目标通道分配曲线。设为 0% 会切断风扇供电。
+
+示例配置允许插件接管时自动解除该路温度绑定。电脑崩溃或断网后，该路可能保持未绑定状态和最后的输出。启用前请阅读 [控制权切换与异常恢复](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/wiki/FanControl)。
 
 ## 3. v2.0 温度与雷达功能
 
@@ -381,6 +395,7 @@ v2.0 额外接口：
 
 | 日期 | 更新内容 |
 |:-----|:---------|
+| 2026-12-27 | 发布 [Windows FanControl 插件](./fancontrol/)，支持四路 PWM 独立控制、转速回读和 DS18B20 温度读取。 |
 | 2026-12-06 | v2.0 双核固件新增恢复出厂设置功能。设备正常启动后，长按 BOOT 至少 10 秒再松开，即可清除已保存的 Wi-Fi 凭据、风扇状态和本机控制参数，并自动重启。 |
 
 <details>
@@ -406,7 +421,7 @@ v2.0 额外接口：
 我们希望通过这次调整支持个人玩家自由 DIY，同时避免有人在未署名或未经授权的情况下，直接使用硬件图纸和外壳设计量产转售。
 
 - **硬件与文档** — [硬件设计](./hardware/LICENSE)、[文档](./docs/LICENSE)和根目录的两份 README 采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode)（署名-非商业性使用-相同方式共享 4.0 国际）。欢迎个人 DIY 和非商业性修改与分享。分享时请保留 YUAXI (CoolMaker Lab) 署名，附上协议链接并注明改动，修改版须以相同方式共享。未经另行授权，不得商用。
-- **固件与软件** — [固件](./firmware/LICENSE)、[脚本](./scripts/LICENSE)、[构建工作流](./.github/workflows/LICENSE)及根目录的 Git 配置文件采用 MIT License，允许商用。分发软件副本或其实质性部分时，须保留版权声明和许可声明。
+- **固件与软件** — [固件](./firmware/LICENSE)、[FanControl 插件](./fancontrol/LICENSE)、[脚本](./scripts/LICENSE)、[构建工作流](./.github/workflows/LICENSE)及根目录的 Git 配置文件采用 MIT License，允许商用。分发软件副本或其实质性部分时，须保留版权声明和许可声明。
 
 在引入[拆分授权](./LICENSE)的提交之前，已按 MIT 发布的旧版本仍沿用原 MIT 条款。自该提交起，新版本及后续更新适用上述拆分协议。
 

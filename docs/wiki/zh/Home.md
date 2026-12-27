@@ -14,7 +14,7 @@
 | 风扇通道 | 4 路，独立 PWM（25 kHz）+ 独立电源开关 + 独立转速输入 |
 | 调速范围 | 1%–100%（`speed_count: 100`），支持完全断电停转 |
 | 供电 | DC 12V / 2A 以上（推荐）；Type-C 5V 仅用于刷写调试 |
-| 控制入口 | Home Assistant（ESPHome 集成）、浏览器 Web 面板、HTTP REST API |
+| 控制入口 | [Windows FanControl](FanControl)、Home Assistant（ESPHome 集成）、浏览器 Web 面板、HTTP REST API |
 | 扩展能力 | DS18B20 1-Wire 温度总线（最多 4 路）、LD2402G 24GHz 雷达、BLE Proxy |
 | 本地闭环 | v2.0 DS18B20 固件内置温控算法，断电断网也能独立运行 |
 
@@ -28,6 +28,7 @@
 | [温度控制](Temperature-Control) | DS18B20 接线、1-Wire 索引、线性调速算法、参数调优、异常行为 |
 | [毫米波雷达](Radar) | LD2402G 接线与串口协议、抗干扰算法、距离门限调参、联动示例 |
 | [HTTP API](HTTP-API) | REST 端点全集、中文实体名编码、curl / Python / PowerShell 示例、SSE 事件流 |
+| [Windows FanControl](FanControl) | 下载插件、配置四路 PWM、分配曲线与恢复本地控制 |
 | [Home Assistant](Home-Assistant) | 集成添加、实体美化、仪表板卡片、自动化模板（温控 / 静音 / 告警） |
 | [硬件资料](Hardware) | GPIO 全表、电源树、关键器件、接口丝印、结构件与装配要点 |
 | [故障排查](Troubleshooting) | 按症状定位：不启动、不上线、风扇不转、转速为 0、雷达误报、OTA 失败 |

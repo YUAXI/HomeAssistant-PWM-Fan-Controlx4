@@ -16,6 +16,7 @@ docs/wiki/
 │   ├── Temperature-Control.md
 │   ├── Radar.md
 │   ├── HTTP-API.md
+│   ├── FanControl.md
 │   ├── Home-Assistant.md
 │   ├── Hardware.md
 │   ├── Troubleshooting.md
@@ -42,6 +43,7 @@ docs/wiki/
 | 温度控制 | `zh/Temperature-Control.md` | `en/Temperature-Control-EN.md` | `Temperature-Control` / `Temperature-Control-EN` |
 | 毫米波雷达 | `zh/Radar.md` | `en/Radar-EN.md` | `Radar` / `Radar-EN` |
 | HTTP API | `zh/HTTP-API.md` | `en/HTTP-API-EN.md` | `HTTP-API` / `HTTP-API-EN` |
+| Windows FanControl | `zh/FanControl.md` | `en/FanControl-EN.md` | `FanControl` / `FanControl-EN` |
 | Home Assistant | `zh/Home-Assistant.md` | `en/Home-Assistant-EN.md` | `Home-Assistant` / `Home-Assistant-EN` |
 | 硬件资料 | `zh/Hardware.md` | `en/Hardware-EN.md` | `Hardware` / `Hardware-EN` |
 | 故障排查 | `zh/Troubleshooting.md` | `en/Troubleshooting-EN.md` | `Troubleshooting` / `Troubleshooting-EN` |

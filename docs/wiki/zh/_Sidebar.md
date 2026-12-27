@@ -8,6 +8,7 @@
 - [温度控制](Temperature-Control)
 - [毫米波雷达](Radar)
 - [HTTP API](HTTP-API)
+- [Windows FanControl 接入](FanControl)
 - [Home Assistant](Home-Assistant)
 - [硬件资料](Hardware)
 - [故障排查](Troubleshooting)

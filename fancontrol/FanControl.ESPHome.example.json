@@ -1,0 +1,12 @@
+{
+  "Devices": [
+    {
+      "Name": "ESP32 PWM",
+      "Host": "192.0.2.1",
+      "Port": 80,
+      "Language": "zh",
+      "TemperatureSensors": true,
+      "ManageBindings": true
+    }
+  ]
+}

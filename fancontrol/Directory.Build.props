@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/fancontrol/</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FanControl.Plugins">
+      <HintPath>$(FanControlDir)/FanControl.Plugins.dll</HintPath>
+      <Private Condition="'$(MSBuildProjectName)' == 'FanControl.ESPHome'">false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckPluginSdk" BeforeTargets="ResolveAssemblyReferences"
+          Condition="!Exists('$(FanControlDir)/FanControl.Plugins.dll')">
+    <Error Text="Set -p:FanControlDir to the directory containing FanControl.Plugins.dll." />
+  </Target>
+</Project>

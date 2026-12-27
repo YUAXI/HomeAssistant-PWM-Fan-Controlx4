@@ -18,6 +18,8 @@ An ESPHome-based 4-channel PWM fan controller with Home Assistant integration, a
 
 ## Documentation / Wiki
 
+**FanControl for Windows** · [Download the plugin (ZIP)](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/fancontrol/downloads/FanControl.ESPHome.zip) · [Setup guide](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/wiki/FanControl-EN) · [Source and tests](./fancontrol/)
+
 Beyond this README, the project ships a complete bilingual wiki:
 
 | Topic | English | 中文 |
@@ -29,6 +31,7 @@ Beyond this README, the project ships a complete bilingual wiki:
 | Temperature control | [Temperature control](./docs/wiki/en/Temperature-Control-EN.md) | [温度控制](./docs/wiki/zh/Temperature-Control.md) |
 | mmWave radar | [mmWave radar](./docs/wiki/en/Radar-EN.md) | [毫米波雷达](./docs/wiki/zh/Radar.md) |
 | HTTP API | [HTTP API](./docs/wiki/en/HTTP-API-EN.md) | [HTTP API](./docs/wiki/zh/HTTP-API.md) |
+| FanControl for Windows | [FanControl setup](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/wiki/FanControl-EN) | [FanControl 接入](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/wiki/FanControl) |
 | HA integration and automations | [Home Assistant](./docs/wiki/en/Home-Assistant-EN.md) | [Home Assistant](./docs/wiki/zh/Home-Assistant.md) |
 | Hardware | [Hardware](./docs/wiki/en/Hardware-EN.md) | [硬件资料](./docs/wiki/zh/Hardware.md) |
 | Troubleshooting | [Troubleshooting](./docs/wiki/en/Troubleshooting-EN.md) | [故障排查](./docs/wiki/zh/Troubleshooting.md) |
@@ -72,6 +75,7 @@ All firmware variants support:
 | Complete power shutdown | ✅ | ✅ | ✅ |
 | Real-time RPM display | ✅ | ✅ | ✅ |
 | Web UI / HTTP API | ✅ | ✅ | ✅ |
+| FanControl plugin for Windows | ✅ | ✅ | ✅ |
 | Diagnostic entities | ✅ | ✅ | ✅ |
 | BLE Proxy | ✅ | ✅ | ✅ |
 | DS18B20 temperature control | - | ✅ | ✅ |
@@ -204,6 +208,16 @@ Open `http://device-ip` in a browser to access the Web control panel without Hom
 Because each device carries its own MAC suffix, you can repeat the same steps for any number of controllers: pick the discovered `ESP32 PWM 22810 xxxxxx` under **Settings → Devices & Services** and enter the same API encryption key — the devices coexist as separate entries.
 
 If a device was added earlier while running the old, identically named firmware, delete that stale entry first (**Settings → Devices & Services → ESPHome → Delete**) and add the device again. The name suffix is the last 3 bytes of that device's MAC address, so compare it with the router's DHCP list or the device page to avoid mixing devices up.
+
+### 2.7 Control fans from Windows with FanControl
+
+The [FanControl](https://github.com/Rem0o/FanControl.Releases) plugin pairs four PWM controls with their RPM readings over the LAN. Use CPU or GPU curves on any v2.0 variant. DS18B20 builds also expose up to four temperature probes. Tested with FanControl V291 (.NET 10).
+
+1. Exit FanControl from the tray. [Download and extract the ZIP](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/fancontrol/downloads/FanControl.ESPHome.zip). Copy `FanControl.ESPHome.dll` into `Plugins` in the FanControl installation folder.
+2. Copy the example JSON to `Configurations/FanControl.ESPHome.json`. Set `Host` to the board IP and `Language` to `en` for English firmware or `zh` for Chinese. Set `TemperatureSensors` to `false` for Basic.
+3. Restart FanControl. Check **Settings → Plugins → ESPHome PWM x4**, then assign a curve to the desired channel. A 0% command cuts power.
+
+The sample enables automatic unbinding while a channel is under PC control. A crash or network loss may leave that channel unbound at its last output. Read the [handover and recovery instructions](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/wiki/FanControl-EN) before enabling control.
 
 ## 3. v2.0 Temperature and Radar Features
 
@@ -390,6 +404,7 @@ Additional v2.0 interfaces:
 
 | Date | Changes |
 |:-----|:--------|
+| 2026-12-27 | Published the [FanControl plugin](./fancontrol/) for Windows with four PWM controls, RPM feedback and optional DS18B20 readings. |
 | 2026-12-06 | Added factory reset to the v2.0 dual-core firmware. After startup, hold BOOT for at least 10 seconds and release it to clear saved Wi-Fi credentials, fan states and local control settings. The controller then restarts. |
 
 <details>
@@ -415,7 +430,7 @@ Additional v2.0 interfaces:
 We want hobbyists to feel free to build and modify their own controllers while discouraging anyone from using our board and enclosure designs to mass-produce and sell units without credit or permission.
 
 - **Hardware and documentation** — [Hardware designs](./hardware/LICENSE), [documentation](./docs/LICENSE) and both root READMEs use [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode). Personal DIY builds and noncommercial modifications are welcome. When sharing, credit YUAXI (CoolMaker Lab), link to the license and note any changes. Share adaptations under the same terms. Commercial use requires separate permission.
-- **Firmware and software** — [Firmware](./firmware/LICENSE), [scripts](./scripts/LICENSE), [build workflows](./.github/workflows/LICENSE) and the root Git configuration files use the MIT License. Commercial use is allowed. Keep the copyright and permission notices in copies or substantial portions of the software.
+- **Firmware and software** — [Firmware](./firmware/LICENSE), the [FanControl plugin](./fancontrol/LICENSE), [scripts](./scripts/LICENSE), [build workflows](./.github/workflows/LICENSE) and the root Git configuration files use the MIT License. Commercial use is allowed. Keep the copyright and permission notices in copies or substantial portions of the software.
 
 Versions released under MIT before the commit introducing this [license split](./LICENSE) retain their original MIT terms. The split applies from that commit onward.
 

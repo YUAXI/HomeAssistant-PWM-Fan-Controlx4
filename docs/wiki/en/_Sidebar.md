@@ -8,6 +8,7 @@
 - [Temperature Control](Temperature-Control-EN)
 - [mmWave Radar](Radar-EN)
 - [HTTP API](HTTP-API-EN)
+- [FanControl for Windows](FanControl-EN)
 - [Home Assistant](Home-Assistant-EN)
 - [Hardware](Hardware-EN)
 - [Troubleshooting](Troubleshooting-EN)
