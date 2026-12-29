@@ -12,6 +12,7 @@
 - [Home Assistant](Home-Assistant)
 - [Windows FanControl](FanControl)
 - [HTTP API](HTTP-API)
+- [串口命令通道](Serial-Console)
 
 **进阶功能**
 
