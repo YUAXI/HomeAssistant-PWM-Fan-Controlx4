@@ -44,7 +44,7 @@ This ESPHome controller runs up to four 12 V PWM fans in a NAS, server, or netwo
 
 > **Using FanControl?** Give each channel one controller at a time. If the PC crashes or loses its connection, fans may stay at their last setting, including off. Check RPM and probe assignments in the web panel. [Recover after a disconnect](./docs/wiki/en/FanControl-EN.md#recover-after-a-disconnect).
 
-<details>
+<details open>
 <summary>View the Home Assistant device page and dashboard</summary>
 
 [![Home Assistant device page with four fan controls and temperature source settings](./docs/images/screenshots/ha-device-en.png)](./docs/images/screenshots/ha-device-en.png)

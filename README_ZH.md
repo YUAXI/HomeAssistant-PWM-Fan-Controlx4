@@ -44,7 +44,7 @@
 
 > **使用 FanControl 时**，请避免让多个程序同时控制同一路。电脑崩溃或断网后，风扇可能保持最后的输出，包括停转。请在设备网页核对转速和温度绑定，详见[断线与异常恢复](./docs/wiki/zh/FanControl.md#断线与异常恢复)。
 
-<details>
+<details open>
 <summary>查看 Home Assistant 设备页和仪表板</summary>
 
 [![Home Assistant 风扇控制与转速反馈](./docs/images/screenshots/ha01.png)](./docs/images/screenshots/ha01.png)
