@@ -2,27 +2,34 @@
 
 [← Home](Home-EN) · [中文](Home-Assistant) · **English**
 
+[Add a board](#adding-the-device) · [Dashboard cards](#dashboard-cards) · [Automations](#temperature-control-automations) · [Troubleshooting](#common-ha-side-issues)
+
 ## Adding the device
 
-1. **Settings → Devices & services → Add integration → ESPHome**.
-2. Pick `ESP32 PWM 22810 xxxxxx` from the discovery list, or enter the IP manually.
-3. Fill in the API encryption key:
+1. [Test a fan in the browser](Getting-Started-EN#25-web-control-panel). Keep the board IP handy.
+2. In **Settings → Devices & services → Add integration**, select **ESPHome**. Choose `ESP32 PWM 22810 xxxxxx` or enter the address. Match the suffix to your board if you have several.
+3. When prompted, enter the API encryption key from your build. The stock firmware uses the following key.
 
    ```text
    LqGIGJ3qyRc+6X6hsMe5vAms+Jyh2lOMh1FQu8yyuzk=
    ```
 
-4. When it finishes, the device page shows fans, sensors, parameter controls and diagnostic entities.
+4. Confirm that four fans and their RPM sensors appear. Sensor builds also expose [probe and temperature settings](Entities-EN). If pairing fails, check the address and the `api.encryption.key` value in your YAML.
 
-> The entity names used in this page are those of the English build (`-en`, primary). The Chinese build (`-zh`) exposes the same entities under the original Chinese names.
+> **Before copying an automation**, replace the sample IDs with the IDs shown in your installation. Leave a channel under one speed controller. If [FanControl](FanControl-EN) or [local temperature control](Temperature-Control-EN) is managing it, Home Assistant can still monitor RPM and send alerts.
 
-> If you rename the device or change the key in HA and then reconnect, the old entry reports an authentication failure: delete that ESPHome entry and add it again (history stays in the recorder database, so nothing is lost).
+<details>
+<summary>View the device page and dashboard</summary>
 
-![Device page and diagnostics](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/screenshots/ha02.png)
+![Device sensors showing fan speeds, radar status and temperature probes](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/screenshots/ha-sensors-en.png)
+
+![Rack dashboard showing CPU temperature and Fan 2 speed over five minutes](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/screenshots/ha-dashboard-en.png)
+
+</details>
 
 ## Suggested entity tidy-up
 
-The entity names in the firmware directly determine the shape of the `entity_id` (e.g. `fan.esp32_pwm_22810_a1b2c3_fan_1` in the English firmware; the Chinese edition produces IDs containing Chinese characters). There are two ways to tidy up:
+For a consistent naming scheme, copy the current entity IDs from Home Assistant before renaming anything.
 
 | Approach | What you do | Impact |
 |:-----|:-----|:-----|

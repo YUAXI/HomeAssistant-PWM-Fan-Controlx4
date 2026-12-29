@@ -2,12 +2,22 @@
 
 [← Home](Home-EN) · [中文](Troubleshooting) · **English**
 
+## Find your symptom
+
+| Symptom | Check first |
+|---|---|
+| No hotspot or connection | [Startup](#device-does-not-boot--hotspot-not-found) · [Wi-Fi](#provisioning-fails--cannot-join-wi-fi) · [Web panel](#web-panel-does-not-open--api-404) |
+| Fan stopped or speed is wrong | [Power and control](#fan-does-not-spin) · [RPM](#rpm-is-0-or-jumps-around) · [Temperature curve](#temperature-control-has-no-effect) |
+| The PC lost control | [FanControl recovery](FanControl-EN#recover-after-a-disconnect) |
+| Home Assistant cannot find the board | [Discovery](#ha-does-not-discover-the-device) · [Duplicate names](#duplicate-entities--devices-overwriting-each-other) |
+| Update failed | [OTA](#ota-fails) · [Serial connection](#serial-port-not-recognized--flashing-fails) |
+
 ## Four things to do first
 
-1. **Check the serial log**: connect Type-C to a computer, open the port with `esphome logs <config>` or any serial tool (115200). If you see boot logs, the hardware is alive.
-2. **Check the web panel**: `http://<device IP>/`. If it loads, Wi-Fi and firmware are fine.
-3. **Check the HA entities**: is `Uptime` on the device page increasing? (Back to zero = the device rebooted.)
-4. **Confirm the firmware variant**: current releases are dual-core; flashing them on a pre-2026-11-12 **single-core** board is the most common cause of "won't boot" (use an archived single-core build instead).
+1. Check the DC supply and fan connection. USB-C alone cannot power the fans.
+2. Open the board’s IP in a browser. If it responds, compare the channel state, RPM and temperature source.
+3. Confirm the board revision and [firmware build](Firmware-EN). A single-core board cannot boot dual-core firmware.
+4. If startup fails, capture the USB serial log at 115200 baud. For intermittent resets, check the uptime reading.
 
 ## Device does not boot / hotspot not found
 
@@ -30,23 +40,13 @@
 | Flashing fails midway | Insufficient USB power / poor cable | Use another USB port (prefer a rear port on the motherboard) and disconnect the fan load |
 | Linux permission error | No serial permission | `sudo usermod -aG dialout $USER`, then log in again |
 
-Standard recovery procedure:
+### USB recovery
 
-```bash
-# 1. enter download mode: hold BOOT, tap RST, release BOOT
-# 2. flash the factory image of an ACTIVE dual-core build for the whole chip
-esptool.py --chip esp32 --port COM5 --baud 115200 write_flash 0x0 \
-  v2.0-basic-en.firmware.factory.bin
+1. [Check compatibility](Firmware-EN) and select the matching factory image. Save your settings if the web panel is accessible.
+2. Hold BOOT, tap RST and release BOOT to enter download mode.
+3. Follow the [USB flashing instructions](Getting-Started-EN#23-flashing-the-firmware), then restart and check the serial log.
 
-# 3. on an older single-core board use your locally compiled archive build instead:
-#    esphome compile firmware/en/archive/v2.0/single-core/basic/config.yaml
-#    then write the resulting .esphome/build/esp32pwm22810/firmware.factory.bin at 0x0
-
-# 4. if that still fails, erase the whole flash first
-esptool.py --chip esp32 --port COM5 erase_flash
-```
-
-> There is no single-core download any more: single-core builds are archived and not published on Releases, so an older board can only be rescued with a binary you build yourself (see [Archived single-core builds](Firmware-EN#archived-builds)).
+**Only consider a full erase as a last resort.** It removes firmware, Wi-Fi credentials and stored settings. Have a compatible factory image ready before erasing. A full erase requires another USB installation.
 
 ## Provisioning fails / cannot join Wi-Fi
 
@@ -80,18 +80,10 @@ esptool.py --chip esp32 --port COM5 erase_flash
 
 ## Fan does not spin
 
-Check in this order:
-
-| Step | Check |
-|:-----|:-------|
-| 1 | Is the fan `on` in HA/Web? Is the speed level > 0? |
-| 2 | Does it spin when set to 100% manually? — If not, it is a power/wiring problem, not a speed-control problem |
-| 3 | Is the power switch following along: the fan entity's `on_turn_on` turns on `fanN_pwr` (TPS22810 EN). Use a multimeter to check for 12V between fan connector Pin2 and GND |
-| 4 | Does the fan use the standard 4PIN pinout? Reversing 12V/GND destroys components |
-| 5 | With a 3PIN fan and no PWM wire, even 1% may not spin it (some fans run at full speed with PWM floating, others stop) |
-| 6 | Is a temperature source bound? Is `T-Min` above the current temperature? → The local closed loop actively cuts power (see [temperature control](Temperature-Control-EN#manual-control-vs-local-closed-loop)) |
-| 7 | `F-Min = 0` and the temperature just crossed the threshold → the result is 0%, which means off |
-| 8 | Does the fan spin when fed 12V directly? If not, the fan is dead |
+1. Check whether the fan was intentionally stopped. The local curve cuts power at or below `T-Min`. If the PC disconnected, [check FanControl’s last output](FanControl-EN#recover-after-a-disconnect).
+2. Pause other controllers, note the probe assignment and run the [manual test](Getting-Started-EN#25-web-control-panel). If the fan spins, review the [temperature limits and minimum duty cycle](Temperature-Control-EN). Restore the intended control mode after testing.
+3. If it stays stopped, disconnect power before checking the [4-pin connector and pinout](Hardware-EN). Try a known working fan on the same port, then check the original fan on another port.
+4. If only one port fails, note its number and check its power switch and wiring. If the blades turn but RPM reads zero, follow the next section.
 
 ## RPM is 0 or jumps around
 
@@ -154,13 +146,15 @@ Check in this order:
 
 | Symptom | Fix |
 |:-----|:-----|
-| Authentication failure | Wrong OTA password: `4283bb50a8cd66774ce91d2c9d412cf2` |
+| Authentication failure | Check the OTA password in the YAML used to build the firmware currently running on the board. The stock value is `4283bb50a8cd66774ce91d2c9d412cf2`. |
 | Device not found | Use the IP instead of the hostname; make sure both are on the same subnet; test with `ping` |
 | Transfer drops midway | Weak Wi-Fi signal or unstable power; move closer to the AP or flash over USB |
 | Device unreachable after upgrade | Firmware does not match the hardware: a current (dual-core) release on an older single-core board will not boot — compile and flash the archived single-core build over USB |
-| All parameters lost after upgrade | A full-chip factory flash erased NVS; set the temperature parameters again |
+| Settings lost after an update | Check for a flash erase or partition change. Restore the recorded settings and verify RPM. |
 
 ## Device reboots frequently
+
+For restarts roughly every 15 minutes on a board controlled only over HTTP, [check the native API timeout](FanControl-EN#recover-after-a-disconnect).
 
 | Possible cause | Investigation |
 |:---------|:-----|
@@ -181,12 +175,9 @@ Check in this order:
 
 ## Still stuck?
 
-Collect the following information before asking — it makes diagnosis much faster:
+Before sharing a report, redact passwords, keys and private network details. Include the following information.
 
-```text
-1. Firmware version (the "ESPHome Version" entity in HA / the release name)
-2. Hardware revision (v1.0 / v2.0, and whether the board is single-core — shipped before 2026-11-12 — or dual-core)
-3. Serial boot log (first 40 lines + the error section)
-4. Screenshots of the relevant entity states in HA
-5. Reproduction steps (what you did → what you expected → what actually happened)
-```
+1. Board revision, core count, firmware build and language.
+2. Steps to reproduce, expected behavior and what happened.
+3. Affected channel, control method, RPM and probe assignment.
+4. Relevant serial log lines or a screenshot of the device state.

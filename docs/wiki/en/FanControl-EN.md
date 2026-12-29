@@ -6,6 +6,10 @@
 
 Use a CPU or GPU curve to control each of the four PWM channels over your LAN. FanControl pairs each control with its RPM sensor. The plugin talks directly to the board through its [HTTP API](HTTP-API-EN). Home Assistant can stay connected for monitoring.
 
+> **Before assigning a curve**, read [how to restore control after a disconnect](#recover-after-a-disconnect). A fan can remain at its last output, including off, if the PC crashes.
+
+[Install](#install) · [Configure](#choose-the-settings-for-your-firmware) · [Assign a curve](#set-a-curve-and-release-control) · [Verify the ZIP](#verify-the-download)
+
 ## Install
 
 1. Check that you can open the controller's web panel from the Windows PC. Use a trusted LAN because the stock HTTP interface requires no password. The plugin was tested with FanControl V291 (.NET 10) and v2.0 firmware.
@@ -15,7 +19,7 @@ Use a CPU or GPU curve to control each of the four PWM channels over your LAN. F
 
 ## Choose the settings for your firmware
 
-Replace the example IP with your board's address. The ZIP's example uses Chinese firmware. For English firmware, use this configuration.
+The ZIP includes an example for Chinese sensor firmware. The example below uses English sensor firmware. Replace the IP. **For Basic, set both options to `false` before starting FanControl.**
 
 ```json
 {
@@ -32,11 +36,12 @@ Replace the example IP with your board's address. The ZIP's example uses Chinese
 }
 ```
 
-| [Firmware](Firmware-EN) | TemperatureSensors | ManageBindings | Readings |
-| --- | --- | --- | --- |
-| v2.0 Basic | false | false | Four RPM sensors |
-| v2.0 DS18B20 | true | true for automatic handover | Four RPM sensors and Temp A–D |
-| v2.0 DS18B20 + radar | true | true for automatic handover | Same as DS18B20 |
+| Setting | Choose a value |
+|---|---|
+| `TemperatureSensors` | `false` for Basic. Use `true` on DS18B20 and radar builds to read Temp A–D. |
+| `ManageBindings` | `false` for Basic or manual handover. Set `true` only to let the plugin unbind a channel automatically. |
+
+All [three builds](Firmware-EN) provide four RPM readings.
 
 Use `en` or `zh` according to the board's entity names. Enter a bare IP or hostname in `Host`. For multiple controllers, add one object per board to `Devices` with distinct names and addresses. Reserve each IP in DHCP to keep the channel identifiers stable.
 

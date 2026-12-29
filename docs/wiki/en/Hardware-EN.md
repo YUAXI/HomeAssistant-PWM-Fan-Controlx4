@@ -25,7 +25,7 @@ Both revisions share the same MCU and fan circuitry; v2.0 adds a 1-Wire temperat
 
 > Buying advice: go straight to **v2.0** for new builds — the hardware already reserves room for temperature and radar expansion. Cooling and fan-control capability are identical on a v1.0 board.
 >
-> Always trust the silkscreen on the actual board for terminal definitions; the GPIO mapping on this page and in the README comes from the firmware configuration and can be verified with a multimeter or oscilloscope.
+> Always trust the silkscreen on the actual board for terminal definitions; the GPIO mapping on this page comes from the firmware configuration and can be verified with a multimeter or oscilloscope.
 
 ## GPIO assignments
 

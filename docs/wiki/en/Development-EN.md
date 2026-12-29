@@ -155,7 +155,7 @@ Build output location: `<config dir>/.esphome/build/<node name>/`, e.g. `firmwar
 
 1. Create the directory and write `config.yaml` in **both** `firmware/en/` and `firmware/zh/` (copy the closest variant, then translate the entity names in the Chinese copy). Put it under `vX.Y/dual-core/...` if it is an active dual-core build; anything that must keep `CONFIG_FREERTOS_UNICORE: "y"` goes under `archive/` and is not released;
 2. Add two `name` + `path` rows (`-en` and `-zh`) to `matrix.include` in `.github/workflows/build.yml` — active configs only;
-3. The firmware tables and Release cross-reference tables in `readme.md` (English), `README_ZH.md` (Chinese) and `firmware/README.md`;
+3. Update the firmware list in `firmware/README.md`.
 4. The tables in [Home](Home-EN), [Firmware](Firmware-EN), and [Entities](Entities-EN) of this Wiki — and the matching Chinese wiki pages.
 
 ## Commits and branches
@@ -170,7 +170,7 @@ Build output location: `<config dir>/.esphome/build/<node name>/`, e.g. `firmwar
 
 - The main branch is `master`; you can commit to `master` directly or open a PR, either is fine;
 - After changing firmware configuration, run `esphome config` + `esphome compile` locally and make sure both pass before committing;
-- For behaviour changes (e.g. stop thresholds, parameter defaults), also update the changelog table in `readme.md` (and `README_ZH.md`) and the [changelog](Changelog-EN) in this Wiki.
+- When behaviour changes, update the [changelog](Changelog-EN) and the relevant feature pages in both languages. Keep the English and Chinese firmware configurations in sync.
 
 ## Documentation (Wiki) maintenance
 

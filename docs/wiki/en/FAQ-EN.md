@@ -2,6 +2,10 @@
 
 [← Home](Home-EN) · [中文](FAQ) · **English**
 
+[Fans and power](#hardware-and-loads) · [Sensors](#temperature-and-radar) · [Software](#software-and-ecosystem) · [Expansion](#extending)
+
+**First setup?** Start with the [connection test](Getting-Started-EN) or [select a build](Firmware-EN). If the fan stopped or the board went offline, [troubleshoot by symptom](Troubleshooting-EN).
+
 ## Hardware and loads
 
 ### How big a fan can it drive?
@@ -75,23 +79,15 @@ The radar operates at 24 GHz, a different band from 2.4 GHz Wi-Fi, so interferen
 
 ### Which firmware should I flash — is my board single-core or dual-core?
 
-**Every controller sold after 2026-11-12 is dual-core**, and the active v2.0 builds are now compiled for dual-core operation, so the choice is no longer "which core" but "which feature set":
-
-| Situation | What to flash |
-|:-----|:-----|
-| Bought after 2026-11-12 (all units are dual-core) | A current v2.0 release: `v2.0-basic-en`, `v2.0-ds18b20-en` or `v2.0-ds18b20-radar-en` (`-zh` if you need the Chinese entity names) |
-| v1.0 board (legacy, any variant) | The archived v1.0 build under `firmware/en/archive/v1.0/` (`dual-core` or `single-core`) — not in Releases, compile it yourself |
-| Older **single-core** board (shipped before 2026-11-12) | A single-core build from `firmware/en/archive/v2.0/single-core/` (`basic`, `ds18b20`, `ds18b20-radar`) — not in Releases, compile it yourself |
-
-The rule is one-directional: a single-core board **cannot boot** dual-core firmware and needs the archived single-core build; a dual-core board can also run a single-core build (one core stays idle), but there is no reason to. Details in [Firmware versions](Firmware-EN#archived-builds) and [Getting started](Getting-Started-EN#choose-the-firmware-first).
+Current releases support dual-core v2.0 boards. Use [archived configurations](Firmware-EN#archived-builds) for v1.0 or single-core hardware. For other boards, [choose a build by feature](Firmware-EN#version-matrix).
 
 ### Can I use it without Home Assistant?
 
-Yes, it runs completely standalone:
+Yes. Use the [web panel](Getting-Started-EN#25-web-control-panel), [Windows FanControl](FanControl-EN) or [HTTP API](HTTP-API-EN) on the local network. With a probe and a sensor build, the board also runs [local curves](Temperature-Control-EN) on its own.
 
-- **Web panel**: `http://<device IP>/` to control fans, view RPM, and adjust parameters;
-- **Local temperature control**: the v2.0 DS18B20 firmware has the closed loop built in and works without a network;
-- **HTTP API**: for scripts or your own platform.
+### Can FanControl and Home Assistant run together?
+
+Yes. Let one tool set the speed for a channel and use the other for monitoring. For a fan that no longer follows its probe after a PC crash, [restore the temperature source](FanControl-EN#recover-after-a-disconnect).
 
 ### Can I use MQTT?
 
@@ -126,7 +122,7 @@ On a v2.0 dual-core build that supports this feature, wait for normal startup, t
 | Method | Effect |
 |:-----|:-----|
 | Delete the ESPHome entry in HA and re-add it | Resets only the HA side; the device is unchanged |
-| Flash `.firmware.factory.bin` over USB (`0x0`) | Resets the application and partition table; Wi-Fi and parameters are erased. On an older single-core board, use a factory image built from the archived single-core config |
+| USB factory image | Reinstalls firmware. For a settings reset, use the BOOT procedure above on supported builds. |
 | `esptool.py erase_flash` and then reflash | Wipes everything (including NVS) |
 | Clear parameters only | Just set the parameters back to their defaults in HA/Web |
 
@@ -149,7 +145,7 @@ The repository provides 3D-printed parts for v1.0 / v2.0 (STEP + SolidWorks sour
 
 ### Can I use it commercially?
 
-The MIT License allows commercial use of the firmware, scripts and build workflows. Keep the copyright and permission notices in copies or substantial portions of the software.
+The MIT License allows commercial use of the firmware, FanControl plugin, scripts and build workflows. Keep the copyright and permission notices in copies or substantial portions of the software.
 
 Hardware designs and documentation use CC BY-NC-SA 4.0. Commercial use requires separate permission. For commercial hardware licensing, contact [yuaxi0806@gmail.com](mailto:yuaxi0806@gmail.com). See the [license overview](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/LICENSE) for details, including the terms for earlier versions.
 

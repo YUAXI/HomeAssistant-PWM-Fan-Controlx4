@@ -162,7 +162,7 @@ esphome compile firmware/zh/archive/v1.0/dual-core/config.yaml            # v1.0
 
 1. 新建目录并写 `config.yaml`：英文版放 `firmware/en/<版本>/dual-core/<变体>/`（主推），中文版放 `firmware/zh/<版本>/dual-core/<变体>/`，两份只有实体名不同；默认不设置 `CONFIG_FREERTOS_UNICORE`（双核构建）；
 2. `.github/workflows/build.yml` 的 `matrix.include` 各加一行（`-en` 与 `-zh` 两个构建），命名沿用 `<版本>-<变体>-<语言>`（如 `v2.0-ds18b20-radar-zh`）；
-3. `readme.md`（英文，主文档）/ `README_ZH.md`（中文）的固件表、Release 对照表；
+3. 更新 `firmware/README.md` 中的固件列表。
 4. 本 Wiki 的 [首页](Home)、[固件版本](Firmware)、[实体参考](Entities) 里的表格（先改中文页，再同步 `en/` 对应页）。
 
 > 新变体默认只做双核。整个 v1.0 与单核均已归档：若确有老设备需求，配置放到 `firmware/*/archive/...`，**不要**加进 CI 矩阵，也不要在 Release 里发布。
@@ -181,7 +181,7 @@ esphome compile firmware/zh/archive/v1.0/dual-core/config.yaml            # v1.0
 
 - 主分支为 `master`，直接向 `master` 提交或开 PR 均可；
 - 改动固件配置后请本地 `esphome config` + `esphome compile` 通过再提交；
-- 涉及行为的改动（例如停转阈值、参数默认值）请同时更新 `readme.md`（英文）/ `README_ZH.md`（中文）的更新记录表与本 Wiki 的 [更新记录](Changelog)；改配置时请同步 `firmware/en/` 与 `firmware/zh/` 两棵树。
+- 修改停转阈值、参数默认值等行为时，请同步更新中英文 Wiki 的[更新记录](Changelog)和相关功能页面，并保持 `firmware/en/` 与 `firmware/zh/` 的配置一致。
 
 ## 文档（Wiki）维护
 

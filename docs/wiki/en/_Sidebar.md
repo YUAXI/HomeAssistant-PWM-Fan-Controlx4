@@ -1,17 +1,30 @@
-**[HomeAssistant-PWM-Fan-Controlx4](Home-EN)**
+### English
 
-**English**
+**Getting started**
+
 - [Home](Home-EN)
-- [Getting Started](Getting-Started-EN)
-- [Firmware](Firmware-EN)
-- [Entities](Entities-EN)
-- [Temperature Control](Temperature-Control-EN)
-- [mmWave Radar](Radar-EN)
-- [HTTP API](HTTP-API-EN)
-- [FanControl for Windows](FanControl-EN)
-- [Home Assistant](Home-Assistant-EN)
-- [Hardware](Hardware-EN)
-- [Troubleshooting](Troubleshooting-EN)
+- [First setup](Getting-Started-EN)
+- [Firmware downloads](Firmware-EN)
 - [FAQ](FAQ-EN)
-- [Development](Development-EN)
+
+**Platforms**
+
+- [Home Assistant](Home-Assistant-EN)
+- [FanControl for Windows](FanControl-EN)
+- [HTTP API](HTTP-API-EN)
+
+**Advanced features**
+
+- [DS18B20 temperature control](Temperature-Control-EN)
+- [LD2402G radar](Radar-EN)
+- [Entities and settings](Entities-EN)
+
+**Hardware and development**
+
+- [Hardware files](Hardware-EN)
+- [Development guide](Development-EN)
+
+**Help and updates**
+
+- [Troubleshooting](Troubleshooting-EN)
 - [Changelog](Changelog-EN)

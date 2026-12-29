@@ -2,27 +2,34 @@
 
 [← 首页](Home) · **中文** · [English](Home-Assistant-EN)
 
-> 本页示例基于中文版固件（`firmware/zh/`）的实体名。英文版固件（`firmware/en/`，主推）的实体名是 `Fan 1`、`Fan 1 RPM`、`Temp A`、`Uptime` 等，`entity_id` 形如 `fan.esp32_pwm_22810_a1b2c3_fan_1`；下面的模板把实体 ID 换成英文版对应实体即可。
+[添加设备](#添加设备) · [仪表板卡片](#仪表板卡片) · [自动化](#温控相关自动化) · [常见问题](#常见-ha-侧问题)
 
 ## 添加设备
 
-1. **设置 → 设备与服务 → 添加集成 → ESPHome**。
-2. 自动发现列表里选 `ESP32 PWM 22810 xxxxxx`，或手动输入 IP。
-3. 填 API 加密密钥：
+1. 先在[设备网页测试风扇](Getting-Started#25-web-控制面板)，记下控制板 IP。
+2. 打开**设置 → 设备与服务 → 添加集成**，搜索 **ESPHome**。选择 `ESP32 PWM 22810 xxxxxx` 或输入 IP。多台设备同时在线时请核对名称后缀。
+3. 按提示输入当前固件的 API 加密密钥。原版固件使用以下密钥。
 
    ```text
    LqGIGJ3qyRc+6X6hsMe5vAms+Jyh2lOMh1FQu8yyuzk=
    ```
 
-4. 完成后设备页会出现风扇、传感器、参数控件和诊断实体。
+4. 确认设备页出现 4 路风扇及对应的转速传感器。温控版和雷达版还会显示[探头和温控参数](Entities)。配对失败时先核对 IP 和 YAML 中的 `api.encryption.key`。
 
-> 若在 HA 里改名/改密钥后重连，旧条目会报认证失败：删除该 ESPHome 条目再重新添加即可（历史数据会留在 recorder 数据库中，不影响）。
+> **复制自动化前**，请用设备页中的实际实体 ID 替换示例。每路风扇只交给一个程序调速。由 [FanControl](FanControl) 或[本地温控](Temperature-Control)接管时，Home Assistant 仍可监控转速和发送告警。
+
+<details>
+<summary>查看设备页和仪表板示例</summary>
 
 ![设备页与诊断](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/screenshots/ha02.png)
 
+![NAS 散热监控仪表板](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/screenshots/ha03.png)
+
+</details>
+
 ## 建议的实体整理
 
-固件里的中文名直接决定了 `entity_id` 的形态（如 `fan.esp32_pwm_22810_a1b2c3_风扇_1`）。两种整理方式：
+重命名前先从 Home Assistant 复制当前实体 ID，方便查找使用这些实体的自动化。
 
 | 方式 | 操作 | 影响 |
 |:-----|:-----|:-----|
