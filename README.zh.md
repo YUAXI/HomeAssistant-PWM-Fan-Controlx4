@@ -10,7 +10,7 @@
   <a href="https://getfancontrol.com/"><img src="./docs/images/platforms/fancontrol.svg" alt="FanControl"/></a>
 </p>
 
-<p align="center"><a href="./readme.md">English</a> · <strong>简体中文</strong></p>
+<p align="center"><a href="./README.md">English</a> · <strong>简体中文</strong></p>
 
 <p align="center">
   <a href="#快速上手">快速上手</a> ·
@@ -47,8 +47,8 @@
 <details open>
 <summary>查看 Home Assistant 设备页和仪表板</summary>
 
-[![Home Assistant 风扇控制与转速反馈](./docs/images/screenshots/ha01.png)](./docs/images/screenshots/ha01.png)
-[![Home Assistant 中的 NAS 散热监控仪表板](./docs/images/screenshots/ha03.png)](./docs/images/screenshots/ha03.png)
+[![Home Assistant 风扇控制与转速反馈](./docs/images/screenshots/ha-device-zh.png)](./docs/images/screenshots/ha-device-zh.png)
+[![Home Assistant 中的 NAS 散热监控仪表板](./docs/images/screenshots/ha-dashboard-zh.png)](./docs/images/screenshots/ha-dashboard-zh.png)
 
 </details>
 
@@ -86,7 +86,7 @@
 默认设置下，温度不超过 30 °C 时风扇断电，40 °C 时输出 50% PWM，达到 50 °C 后全速运行。探头读数异常时，控制板保持当前输出。
 
 <p align="center">
-  <img src="./docs/images/diagrams/speed-chart-zh.png" width="640" alt="默认温控曲线，30 °C 至 50 °C 之间 PWM 输出从 0% 线性增加到 100%"/>
+  <img src="./docs/images/diagrams/temperature-curve-zh.png" width="640" alt="默认温控曲线，30 °C 至 50 °C 之间 PWM 输出从 0% 线性增加到 100%"/>
 </p>
 
 不同风扇的启动占空比有差异。请实测能让风扇稳定启动的最低值，再设置 `F-Min`。[查看探头接线与调参示例](./docs/wiki/zh/Temperature-Control.md)
@@ -99,15 +99,16 @@
 
 | v2.0 资料 | 文件 |
 |---|---|
-| PCB 与元件 | [立创 EDA 工程](./hardware/v2.0/pcb/project.epro2) · [Gerber](./hardware/v2.0/pcb/gerber.zip) · [BOM](./hardware/v2.0/pcb/bom.xlsx) |
-| 外壳 v2.0 | [打印包（STL、试件、定位模板）](./hardware/v2.0/3d-models/PWMx4_V2.0_Print.zip) · [完整工程包（SolidWorks、STEP、打印包内容和装配视频）](./hardware/v2.0/3d-models/PWMx4_V2.0.zip) |
-| 外壳图示与归档 | [装配分解图](./hardware/v2.0/3d-models/Exploded.png) · [适用于 v2.0 主板的旧外壳 v1.0](./hardware/v2.0/3d-models/archive/v1.0/) |
-| 接线与版本 | [引脚分配与供电](./docs/wiki/zh/Hardware.md) · [v1.0 硬件文件](./hardware/v1.0/) |
+| PCB 与元件 | [立创 EDA 工程](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-easyeda.epro2) · [Gerber](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-gerber.zip) · [BOM](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-bom.xlsx) |
+| 外壳 v2.0 | [打印包（STL、试件、定位模板）](./hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) · [完整工程包（SolidWorks、STEP、打印包内容和装配视频）](./hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-project.zip) |
+| 外壳图示与归档 | [装配分解图](./docs/images/hardware/enclosure-v2.0-exploded.png) · [适用于 v2.0 主板的旧外壳 v1.0](./hardware/v2.0/enclosure/archive/v1.0/) |
+| 接线与版本 | [引脚分配与供电](./docs/wiki/zh/Hardware.md) · [各版本硬件索引](./hardware/README.md) |
 
 ## 文档与开发
 
 - **使用帮助**　[Wiki 首页](./docs/wiki/zh/Home.md) · [常见问题](./docs/wiki/zh/FAQ.md) · [故障排查](./docs/wiki/zh/Troubleshooting.md) · [实体与参数](./docs/wiki/zh/Entities.md)
 - **源码与构建**　[ESPHome 配置](./firmware/README.md) · [FanControl 插件与测试](./fancontrol/) · [开发指南](./docs/wiki/zh/Development.md)
+- **图片索引**　[产品介绍、硬件图示与界面截图](./docs/images/README.md)
 - **版本记录**　[更新日志](./docs/wiki/zh/Changelog.md) · [发布版本](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/releases)
 
 ## 许可证

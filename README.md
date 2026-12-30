@@ -10,7 +10,7 @@
   <a href="https://getfancontrol.com/"><img src="./docs/images/platforms/fancontrol.svg" alt="FanControl"/></a>
 </p>
 
-<p align="center"><strong>English</strong> · <a href="./README_ZH.md">简体中文</a></p>
+<p align="center"><strong>English</strong> · <a href="./README.zh.md">简体中文</a></p>
 
 <p align="center">
   <a href="#quick-start">Setup</a> ·
@@ -86,7 +86,7 @@ Each build comes in English (`-en`) and Chinese (`-zh`). Both languages offer th
 The default curve cuts fan power at or below 30 °C, reaches 50% PWM at 40 °C and runs at full speed from 50 °C. If a probe reading fails, the board holds the current output.
 
 <p align="center">
-  <img src="./docs/images/diagrams/speed-chart-en.png" width="640" alt="Default temperature curve with a linear ramp from 0% PWM at 30 °C to 100% at 50 °C"/>
+  <img src="./docs/images/diagrams/temperature-curve-en.png" width="640" alt="Default temperature curve with a linear ramp from 0% PWM at 30 °C to 100% at 50 °C"/>
 </p>
 
 Fans differ in the duty cycle they need to start. Test each fan and set `F-Min` to the lowest value that starts it reliably. [Probe wiring and tuning examples](./docs/wiki/en/Temperature-Control-EN.md)
@@ -99,15 +99,16 @@ The radar build reports presence and distance to Home Assistant. For example, an
 
 | v2.0 resources | Files |
 |---|---|
-| PCB and parts | [EasyEDA project](./hardware/v2.0/pcb/project.epro2) · [Gerber](./hardware/v2.0/pcb/gerber.zip) · [BOM](./hardware/v2.0/pcb/bom.xlsx) |
-| Enclosure v2.0 | [Print kit (STLs, fit tests, mounting template)](./hardware/v2.0/3d-models/PWMx4_V2.0_Print.zip) · [Full project (SolidWorks, STEP, print kit and assembly video)](./hardware/v2.0/3d-models/PWMx4_V2.0.zip) |
-| Enclosure reference | [Exploded view](./hardware/v2.0/3d-models/Exploded.png) · [Archived v1.0 enclosure for the v2.0 board](./hardware/v2.0/3d-models/archive/v1.0/) |
-| Wiring and revisions | [Pinout and power](./docs/wiki/en/Hardware-EN.md) · [v1.0 hardware](./hardware/v1.0/) |
+| PCB and parts | [EasyEDA project](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-easyeda.epro2) · [Gerber](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-gerber.zip) · [BOM](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-bom.xlsx) |
+| Enclosure v2.0 | [Print kit (STLs, fit tests, mounting template)](./hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) · [Full project (SolidWorks, STEP, print kit and assembly video)](./hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-project.zip) |
+| Enclosure reference | [Exploded view](./docs/images/hardware/enclosure-v2.0-exploded.png) · [Archived v1.0 enclosure for the v2.0 board](./hardware/v2.0/enclosure/archive/v1.0/) |
+| Wiring and revisions | [Pinout and power](./docs/wiki/en/Hardware-EN.md) · [Hardware index by revision](./hardware/README.md) |
 
 ## Documentation and development
 
 - **Help** · [Wiki home](./docs/wiki/en/Home-EN.md) · [FAQ](./docs/wiki/en/FAQ-EN.md) · [Troubleshooting](./docs/wiki/en/Troubleshooting-EN.md) · [Entities and parameters](./docs/wiki/en/Entities-EN.md)
 - **Source and builds** · [ESPHome configurations](./firmware/README.md) · [FanControl plugin and tests](./fancontrol/) · [Development guide](./docs/wiki/en/Development-EN.md)
+- **Images** · [Product sheets, hardware diagrams and screenshots](./docs/images/README.md)
 - **History** · [Changelog](./docs/wiki/en/Changelog-EN.md) · [Releases](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/releases)
 
 ## Licensing

@@ -19,7 +19,7 @@
 <details>
 <summary>See the test wiring and board connectors</summary>
 
-![Controller wired to a fan for testing](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/physical.jpg)
+![Controller wired to a fan for testing](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/fan-test-setup.jpg)
 
 [Board layout and pin assignments](Hardware-EN)
 

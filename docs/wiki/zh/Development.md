@@ -6,13 +6,14 @@
 
 ```text
 HomeAssistant-PWM-Fan-Controlx4/
-├── readme.md                       # 英文总览（仓库主文档 / 主 README）
-├── README_ZH.md                    # 中文总览（原 readme.md）
+├── README.md                       # 英文总览（仓库主文档 / 主 README）
+├── README.zh.md                    # 中文总览
 ├── LICENSE                         # 硬件与文档采用 CC BY-NC-SA 4.0，软件采用 MIT
 ├── .github/workflows/build.yml     # 6 个构建矩阵（3 个当前版本 × 2 种语言）+ 自动 Release
 ├── docs/
 │   ├── images/                     # 图片资源（硬件照、截图、图表）
-│   └── wiki/                       # 本 Wiki 源文件（zh/ en/ + 同步脚本）
+│   └── wiki/                       # 本 Wiki 源文件（zh/ 和 en/）
+├── fancontrol/                     # 插件源码、测试与下载包
 ├── firmware/
 │   ├── README.md                   # 固件总目录：中英对照与编译命令
 │   ├── en/                         # 英文固件（主推；实体名 Fan 1 / Temp A …）
@@ -28,10 +29,21 @@ HomeAssistant-PWM-Fan-Controlx4/
 │       └── archive/                        # 归档：CI 不编译、Release 不发布
 │           ├── v1.0/{dual-core,single-core}/config.yaml
 │           └── v2.0/single-core/{basic,ds18b20,ds18b20-radar}/config.yaml
-└── hardware/
-    ├── v1.0/{pcb,3d-models}/
-    └── v2.0/{pcb,3d-models}/
+├── hardware/
+│   ├── README.md                   # 按主板版本查找 PCB 和外壳
+│   ├── v1.0/{pcb,enclosure}/
+│   └── v2.0/
+│       ├── pcb/                    # 立创 EDA 工程、Gerber、BOM
+│       └── enclosure/              # 外壳 v2.0 打印包与工程包
+│           └── archive/v1.0/       # v2.0 主板的旧外壳
+└── scripts/                        # Wiki 校验与发布
 ```
+
+### 文件命名
+
+- 普通目录和资源文件用小写英文，单词间用连字符。图片按用途放入 `docs/images/` 下的 `hardware/`、`diagrams/`、`screenshots/`、`platforms/` 或 `product/`。有文字的本地化图片在扩展名前加 `-en` 或 `-zh`，如 `ha-device-zh.png`。
+- [硬件下载](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware)按主板版本分目录。下载文件名标明部件、版本和用途，如 `pwmx4-pcb-v2.0-bom.xlsx`。外壳版本独立编号。
+- 固件按语言、版本、核心类型和功能分目录，入口统一为 `config.yaml`。保留 Wiki 页名、.NET 项目名及 SolidWorks 装配引用的文件名。
 
 ## 配置文件解剖
 
@@ -194,7 +206,7 @@ docs/wiki/
 └── en/                # 英文页面（Home-EN.md、Firmware-EN.md …）
 ```
 
-仓库以英文为首选语言：根目录 `readme.md` 是英文主文档，中文总览为 `README_ZH.md`；固件同样按语言分目录，`firmware/en/` 是主推构建，`firmware/zh/` 保留最初的中文实体名（`风扇 1`、`温度 A`…）。
+仓库以英文为首选语言：根目录 `README.md` 是英文主文档，中文总览为 `README.zh.md`；固件同样按语言分目录，`firmware/en/` 是主推构建，`firmware/zh/` 保留最初的中文实体名（`风扇 1`、`温度 A`…）。
 
 约定：
 

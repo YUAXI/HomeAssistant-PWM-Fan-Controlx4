@@ -1,6 +1,6 @@
 # ESP32 四路 PWM 风扇控制器
 
-**简体中文** · [English](Home-EN) · [项目介绍](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/README_ZH.md) · [固件下载](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/releases)
+**简体中文** · [English](Home-EN) · [项目介绍](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/README.zh.md) · [固件下载](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/releases)
 
 ## 从这里开始
 

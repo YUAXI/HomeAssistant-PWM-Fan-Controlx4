@@ -19,7 +19,7 @@
 <details>
 <summary>查看接线实物和接口位置</summary>
 
-![控制板与风扇测试接线](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/physical.jpg)
+![控制板与风扇测试接线](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/fan-test-setup.jpg)
 
 [接口图与引脚分配](Hardware)
 

@@ -1,6 +1,6 @@
 # ESP32 PWM Fan Controller ×4
 
-**English** · [简体中文](Home) · [Project overview](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/readme.md) · [Releases](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/releases)
+**English** · [简体中文](Home) · [Project overview](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/README.md) · [Releases](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/releases)
 
 ## Start here
 

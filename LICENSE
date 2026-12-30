@@ -11,7 +11,7 @@ license covers the following materials.
 - hardware/ including PCB projects, Gerber files, bills of materials,
   enclosure models, STEP files and SolidWorks sources
 - docs/ including Wiki pages, images and diagrams
-- readme.md and README_ZH.md at the repository root
+- README.md and README.zh.md at the repository root
 
 Personal DIY builds and noncommercial copying, modification and sharing
 are welcome. When sharing, credit YUAXI (CoolMaker Lab), retain the notices,

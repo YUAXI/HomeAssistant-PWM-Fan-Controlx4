@@ -30,7 +30,7 @@ docs/wiki/
 └── （发布工具在仓库根的 scripts/：sync-wiki.ps1、sync-wiki.sh、check-wiki-links.py）
 ```
 
-仓库以英文为首选语言：根目录 `readme.md` 是英文主 README，中文版为 `README_ZH.md`；固件配置按语言分目录，`firmware/en/` 是主推构建，`firmware/zh/` 保留最初的中文实体名。本 Wiki 的中文页按中文版固件（`firmware/zh/…`）描述，提到英文构建时写 `firmware/en/…`。
+仓库以英文为首选语言：根目录 `README.md` 是英文主 README，中文版为 `README.zh.md`；固件配置按语言分目录，`firmware/en/` 是主推构建，`firmware/zh/` 保留最初的中文实体名。本 Wiki 的中文页按中文版固件（`firmware/zh/…`）描述，提到英文构建时写 `firmware/en/…`。
 
 ## 页面清单
 
@@ -61,7 +61,7 @@ docs/wiki/
 4. **图片用绝对地址**（GitHub Wiki 不解析仓库相对路径）：
 
    ```markdown
-   ![PCB](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/pcb.jpg)
+   ![PCB](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/controller-board.jpg)
    ```
 
    Fork 或换分支时需整体替换该前缀。

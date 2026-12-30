@@ -21,9 +21,9 @@
 <details>
 <summary>查看设备页和仪表板示例</summary>
 
-![设备页与诊断](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/screenshots/ha02.png)
+![设备页与诊断](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/screenshots/ha-sensors-zh.png)
 
-![NAS 散热监控仪表板](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/screenshots/ha03.png)
+![NAS 散热监控仪表板](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/screenshots/ha-dashboard-zh.png)
 
 </details>
 

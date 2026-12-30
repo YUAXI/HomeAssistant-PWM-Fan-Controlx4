@@ -2,7 +2,7 @@
 
 [← Home](Home-EN) · [中文](Hardware) · **English**
 
-![PCB photo](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/pcb.jpg)
+![PCB photo](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/controller-board.jpg)
 
 ![Board interface map](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/interface-map-en.webp)
 
@@ -21,7 +21,7 @@ Both revisions share the same MCU and fan circuitry; v2.0 adds a 1-Wire temperat
 | Expansion connector | — | H1: 2.54 4PIN header (5V / GND / GPIO5 / GPIO4) |
 | Temperature firmware | ❌ | ✅ DS18B20 |
 | Radar firmware | ❌ | ✅ LD2402G |
-| Enclosure | [Files for the v1.0 board](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/3d-models) | [v2.0 enclosure print kit](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/3d-models/PWMx4_V2.0_Print.zip) |
+| Enclosure | [Files for the v1.0 board](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/enclosure) | [v2.0 enclosure print kit](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) |
 
 > Buying advice: go straight to **v2.0** for new builds — the hardware already reserves room for temperature and radar expansion. Cooling and fan-control capability are identical on a v1.0 board.
 >
@@ -94,7 +94,7 @@ Current budget (12V side):
 | R4 (plus R15 on v2.0) | 3.24kΩ | TPS5430 feedback divider (sets the 5V output together with 10kΩ) | — |
 | SW1/SW2 | TS-1088 tactile switches | RST / BOOT | C720477 |
 
-Full BOM: [v2.0 bom.xlsx](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v2.0/pcb/bom.xlsx) · [v1.0 bom.xlsx](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v1.0/pcb/bom.xlsx)
+Full BOM: [pwmx4-pcb-v2.0-bom.xlsx](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v2.0/pcb/pwmx4-pcb-v2.0-bom.xlsx) · [pwmx4-pcb-v1.0-bom.xlsx](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v1.0/pcb/pwmx4-pcb-v1.0-bom.xlsx)
 
 > **DC jack note:** the downloadable BOM still lists the older `DC-044A-A200` (5.5×2.1 mm); current controllers use a **5.5×2.5 mm (5525)** DC jack, so order the 5525 part to match the hardware.
 
@@ -127,14 +127,14 @@ Both downloads are for the **v2.0 board**. The print kit has everything you need
 
 | Enclosure v2.0 | Contents |
 |:-----|:-----|
-| [Print kit](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/3d-models/PWMx4_V2.0_Print.zip) | Base, cover and bracket STLs, two fit tests, an A4 mounting template, installation images and a Chinese fitting guide |
-| [Full project](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/3d-models/PWMx4_V2.0.zip) | The entire print kit plus three SolidWorks parts, individual and assembled STEP files, additional views and an English assembly video |
+| [Print kit](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) | Base, cover and bracket STLs, two fit tests, an A4 mounting template, installation images and a Chinese fitting guide |
+| [Full project](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-project.zip) | The entire print kit plus three SolidWorks parts, individual and assembled STEP files, additional views and an English assembly video |
 
-![Exploded view of the v2.0 cover, PCB, base and mounting bracket](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/hardware/v2.0/3d-models/Exploded.png)
+![Exploded view of the v2.0 cover, PCB, base and mounting bracket](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/enclosure-v2.0-exploded.png)
 
 Start with PETG, a 0.4 mm nozzle and 0.16 mm layers at 100% scale. Print `FitTest/PCB_Test.stl` and `FitTest/Clip_Test.stl` to check board and clip fit. Then print the base and cover in the supplied orientations. The mounting bracket is optional. Print the template at actual size and check the 100 mm reference line before marking the holes.
 
-The [v1.0 enclosure archive](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/3d-models/archive/v1.0) contains the original case, assembly and PCB model for the v2.0 board. For the v1.0 board, use its [matching enclosure files](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/3d-models).
+The [v1.0 enclosure archive](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/archive/v1.0) contains the original case, assembly and PCB model for the v2.0 board. For the v1.0 board, use its [matching enclosure files](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/enclosure).
 
 ## Assembly and thermal design
 
@@ -148,7 +148,7 @@ The [v1.0 enclosure archive](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Cont
 
 | Content | Link |
 |:-----|:-----|
-| v2.0 Gerber | [gerber.zip](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v2.0/pcb/gerber.zip) |
-| v2.0 EasyEDA project | [project.epro2](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v2.0/pcb/project.epro2) |
-| v1.0 Gerber | [gerber.zip](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v1.0/pcb/gerber.zip) |
-| v1.0 EasyEDA project | [project.epro2](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v1.0/pcb/project.epro2) |
+| v2.0 Gerber | [pwmx4-pcb-v2.0-gerber.zip](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v2.0/pcb/pwmx4-pcb-v2.0-gerber.zip) |
+| v2.0 EasyEDA project | [pwmx4-pcb-v2.0-easyeda.epro2](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v2.0/pcb/pwmx4-pcb-v2.0-easyeda.epro2) |
+| v1.0 Gerber | [pwmx4-pcb-v1.0-gerber.zip](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v1.0/pcb/pwmx4-pcb-v1.0-gerber.zip) |
+| v1.0 EasyEDA project | [pwmx4-pcb-v1.0-easyeda.epro2](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v1.0/pcb/pwmx4-pcb-v1.0-easyeda.epro2) |

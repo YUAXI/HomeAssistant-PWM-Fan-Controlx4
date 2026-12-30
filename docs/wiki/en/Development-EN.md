@@ -6,13 +6,14 @@
 
 ```text
 HomeAssistant-PWM-Fan-Controlx4/
-├── readme.md                       # English overview (primary, user-facing)
-├── README_ZH.md                    # Chinese overview
+├── README.md                       # English overview (primary, user-facing)
+├── README.zh.md                    # Chinese overview
 ├── LICENSE                         # CC BY-NC-SA 4.0 for hardware and docs, MIT for software
 ├── .github/workflows/build.yml     # 6-build matrix (3 active variants × 2 languages) + automatic Release
 ├── docs/
 │   ├── images/                     # image assets (hardware photos, screenshots, diagrams)
-│   └── wiki/                       # source files for this Wiki (zh/ en/ + sync script)
+│   └── wiki/                       # source files for this Wiki (zh/ and en/)
+├── fancontrol/                     # plugin source, tests and downloads
 ├── firmware/
 │   ├── README.md                   # firmware catalogue: active vs archived, build commands
 │   ├── en/                         # English firmware (primary language)
@@ -26,10 +27,21 @@ HomeAssistant-PWM-Fan-Controlx4/
 │   └── zh/                         # Chinese firmware: same layout and features, Chinese entity names
 │       ├── v2.0/dual-core/{basic,ds18b20,ds18b20-radar}/config.yaml
 │       └── archive/{v1.0/{dual-core,single-core}, v2.0/single-core/...}
-└── hardware/
-    ├── v1.0/{pcb,3d-models}/
-    └── v2.0/{pcb,3d-models}/
+├── hardware/
+│   ├── README.md                   # PCB and enclosure index by board revision
+│   ├── v1.0/{pcb,enclosure}/
+│   └── v2.0/
+│       ├── pcb/                    # EasyEDA project, Gerber and BOM
+│       └── enclosure/              # v2.0 enclosure print kit and project
+│           └── archive/v1.0/       # earlier enclosure for the v2.0 board
+└── scripts/                        # Wiki checks and publishing
 ```
+
+### File naming
+
+- Use lowercase words separated by hyphens for general folders and assets. Group images by purpose under `docs/images/` in `hardware/`, `diagrams/`, `screenshots/`, `platforms/` or `product/`. Add `-en` or `-zh` before the extension for localized images, as in `ha-device-zh.png`.
+- Group [hardware downloads](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware) by board revision. Include the component, version and purpose in each download name, as in `pwmx4-pcb-v2.0-bom.xlsx`. Enclosures have their own revision numbers.
+- Group firmware by language, version, core type and feature set, with `config.yaml` as the entry point. Preserve Wiki page names, .NET project names and filenames referenced by SolidWorks assemblies.
 
 ## Anatomy of a config file
 
