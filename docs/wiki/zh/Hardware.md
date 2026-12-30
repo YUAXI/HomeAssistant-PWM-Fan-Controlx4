@@ -21,7 +21,7 @@
 | 扩展接口 | — | H1：2.54 4PIN 排针（5V / GND / GPIO5 / GPIO4） |
 | 温度固件 | ❌ | ✅ DS18B20 |
 | 雷达固件 | ❌ | ✅ LD2402G |
-| 3D 打印件 | `hardware/v1.0/3d-models/print/case.step` | `hardware/v2.0/3d-models/print/case.STEP` |
+| 外壳 | [v1.0 主板配套文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/3d-models) | [外壳 v2.0 打印包](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/3d-models/PWMx4_V2.0_Print.zip) |
 
 > 选型建议：新装机直接上 **v2.0**，硬件预留了温度与雷达扩展；v1.0 板子的散热与风扇控制能力完全相同。
 >
@@ -123,23 +123,18 @@ RPM ≈ (4 秒内脉冲数 × 15) × 0.5 = 每分钟脉冲数 ÷ 2
 
 ## 结构件
 
-| 文件 | 用途 |
+以下两包均适用于 **v2.0 主板**。只需打印时，下载打印包即可。
+
+| 外壳 v2.0 | 内容 |
 |:-----|:-----|
-| `3d-models/print/case.STEP` | 外壳主体（打印件） |
-| `3d-models/print/top-cover.STEP` | 上盖 |
-| `3d-models/source/assembly.SLDASM` | SolidWorks 装配体 |
-| `3d-models/source/case.SLDPRT` / `top-cover.SLDPRT` | SolidWorks 零件 |
-| `3d-models/source/pcb.step` | PCB 3D 模型 |
+| [打印包](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/3d-models/PWMx4_V2.0_Print.zip) | 底座、上盖和托架的 STL，两个试件、A4 定位模板、安装图和试装说明 |
+| [完整工程包](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/3d-models/PWMx4_V2.0.zip) | 包含打印包全部内容，另有三个 SolidWorks 零件、单件及合装 STEP、更多视图和英文装配视频 |
 
-打印建议：
+![外壳 v2.0 分解图，从上到下为上盖、主板、底座和托架](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/hardware/v2.0/3d-models/Exploded.png)
 
-| 项 | 建议 |
-|:---|:-----|
-| 材料 | PETG 或 ABS（机柜内温度可能偏高，PLA 长期 >50°C 会变形） |
-| 层高 | 0.2 mm |
-| 墙数 | ≥ 3 层墙，螺丝柱位置 100% 填充 |
-| 支撑 | 风扇开孔与端子开口需要支撑 |
-| 间隙 | 风扇与开孔留 1–2 mm，避免风叶扫边 |
+建议使用 PETG、0.4 mm 喷嘴和 0.16 mm 层高，按 100% 比例打印。先用 `FitTest/PCB_Test.stl` 和 `FitTest/Clip_Test.stl` 检查主板定位和卡扣松紧，再按 STL 预设方向打印底座和上盖。无需固定时可省去托架。定位模板按原尺寸打印，使用前核对 100 mm 校验线。
+
+[外壳 v1.0 归档](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/3d-models/archive/v1.0) 保留了 v2.0 主板的原配外壳、装配体和 PCB 模型。使用 v1.0 主板时，请下载 [v1.0 主板配套文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/3d-models)。
 
 ## 装配与热设计
 

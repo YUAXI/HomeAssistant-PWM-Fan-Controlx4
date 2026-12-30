@@ -141,7 +141,7 @@ There is no hard limit; it depends on the Wi-Fi environment and HA load. Keep in
 
 ### Is there a case or finished product for sale?
 
-The repository provides 3D-printed parts for v1.0 / v2.0 (STEP + SolidWorks source files) and PCB project files, so you can prototype and print them yourself. Whether finished products are sold is subject to the repository author's announcements.
+PCB projects and enclosure files are available for both board revisions. For the v2.0 board, download the [v2.0 enclosure print kit or full project](Hardware-EN#mechanical-parts). Check the author's announcements for finished product availability.
 
 ### Can I use it commercially?
 

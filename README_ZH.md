@@ -100,7 +100,8 @@
 | v2.0 资料 | 文件 |
 |---|---|
 | PCB 与元件 | [立创 EDA 工程](./hardware/v2.0/pcb/project.epro2) · [Gerber](./hardware/v2.0/pcb/gerber.zip) · [BOM](./hardware/v2.0/pcb/bom.xlsx) |
-| 外壳与上盖 | [外壳 STEP](./hardware/v2.0/3d-models/print/case.STEP) · [上盖 STEP](./hardware/v2.0/3d-models/print/top-cover.STEP) · [SolidWorks 源文件](./hardware/v2.0/3d-models/source/) |
+| 外壳 v2.0 | [打印包（STL、试件、定位模板）](./hardware/v2.0/3d-models/PWMx4_V2.0_Print.zip) · [完整工程包（SolidWorks、STEP、打印包内容和装配视频）](./hardware/v2.0/3d-models/PWMx4_V2.0.zip) |
+| 外壳图示与归档 | [装配分解图](./hardware/v2.0/3d-models/Exploded.png) · [适用于 v2.0 主板的旧外壳 v1.0](./hardware/v2.0/3d-models/archive/v1.0/) |
 | 接线与版本 | [引脚分配与供电](./docs/wiki/zh/Hardware.md) · [v1.0 硬件文件](./hardware/v1.0/) |
 
 ## 文档与开发

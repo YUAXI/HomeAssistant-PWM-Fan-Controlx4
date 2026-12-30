@@ -21,7 +21,7 @@ Both revisions share the same MCU and fan circuitry; v2.0 adds a 1-Wire temperat
 | Expansion connector | — | H1: 2.54 4PIN header (5V / GND / GPIO5 / GPIO4) |
 | Temperature firmware | ❌ | ✅ DS18B20 |
 | Radar firmware | ❌ | ✅ LD2402G |
-| 3D-printed parts | `hardware/v1.0/3d-models/print/case.step` | `hardware/v2.0/3d-models/print/case.STEP` |
+| Enclosure | [Files for the v1.0 board](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/3d-models) | [v2.0 enclosure print kit](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/3d-models/PWMx4_V2.0_Print.zip) |
 
 > Buying advice: go straight to **v2.0** for new builds — the hardware already reserves room for temperature and radar expansion. Cooling and fan-control capability are identical on a v1.0 board.
 >
@@ -123,23 +123,18 @@ If the reading is clearly too low or too high, first confirm that the fan output
 
 ## Mechanical parts
 
-| File | Purpose |
+Both downloads are for the **v2.0 board**. The print kit has everything you need to print the enclosure.
+
+| Enclosure v2.0 | Contents |
 |:-----|:-----|
-| `3d-models/print/case.STEP` | Enclosure body (printed part) |
-| `3d-models/print/top-cover.STEP` | Top cover |
-| `3d-models/source/assembly.SLDASM` | SolidWorks assembly |
-| `3d-models/source/case.SLDPRT` / `top-cover.SLDPRT` | SolidWorks parts |
-| `3d-models/source/pcb.step` | PCB 3D model |
+| [Print kit](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/3d-models/PWMx4_V2.0_Print.zip) | Base, cover and bracket STLs, two fit tests, an A4 mounting template, installation images and a Chinese fitting guide |
+| [Full project](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/3d-models/PWMx4_V2.0.zip) | The entire print kit plus three SolidWorks parts, individual and assembled STEP files, additional views and an English assembly video |
 
-Printing recommendations:
+![Exploded view of the v2.0 cover, PCB, base and mounting bracket](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/hardware/v2.0/3d-models/Exploded.png)
 
-| Item | Recommendation |
-|:---|:-----|
-| Material | PETG or ABS (rack temperatures can be high, and PLA deforms above 50°C long-term) |
-| Layer height | 0.2 mm |
-| Perimeters | ≥ 3 walls, 100% infill at the screw bosses |
-| Supports | Needed for the fan cut-outs and terminal openings |
-| Clearance | Leave 1–2 mm between fan and cut-out to avoid the blades scraping |
+Start with PETG, a 0.4 mm nozzle and 0.16 mm layers at 100% scale. Print `FitTest/PCB_Test.stl` and `FitTest/Clip_Test.stl` to check board and clip fit. Then print the base and cover in the supplied orientations. The mounting bracket is optional. Print the template at actual size and check the 100 mm reference line before marking the holes.
+
+The [v1.0 enclosure archive](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/3d-models/archive/v1.0) contains the original case, assembly and PCB model for the v2.0 board. For the v1.0 board, use its [matching enclosure files](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/3d-models).
 
 ## Assembly and thermal design
 
