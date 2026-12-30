@@ -101,7 +101,7 @@
 |---|---|
 | PCB 与元件 | [立创 EDA 工程](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-easyeda.epro2) · [Gerber](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-gerber.zip) · [BOM](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-bom.xlsx) |
 | 外壳 v2.0 | [打印包（STL、试件、定位模板）](./hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) · [完整工程包（SolidWorks、STEP、打印包内容和装配视频）](./hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-project.zip) |
-| 外壳图示与归档 | [装配分解图](./docs/images/hardware/enclosure-v2.0-exploded.png) · [适用于 v2.0 主板的旧外壳 v1.0](./hardware/v2.0/enclosure/archive/v1.0/) |
+| 外壳图示与归档 | [装配分解图](./docs/images/hardware/enclosure-v2.0-exploded.png) · [旧外壳归档](./hardware/archive/enclosure-v1.0/) |
 | 接线与版本 | [引脚分配与供电](./docs/wiki/zh/Hardware.md) · [各版本硬件索引](./hardware/README.md) |
 
 ## 文档与开发

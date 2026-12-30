@@ -101,7 +101,7 @@ The radar build reports presence and distance to Home Assistant. For example, an
 |---|---|
 | PCB and parts | [EasyEDA project](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-easyeda.epro2) · [Gerber](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-gerber.zip) · [BOM](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-bom.xlsx) |
 | Enclosure v2.0 | [Print kit (STLs, fit tests, mounting template)](./hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) · [Full project (SolidWorks, STEP, print kit and assembly video)](./hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-project.zip) |
-| Enclosure reference | [Exploded view](./docs/images/hardware/enclosure-v2.0-exploded.png) · [Archived v1.0 enclosure for the v2.0 board](./hardware/v2.0/enclosure/archive/v1.0/) |
+| Enclosure reference | [Exploded view](./docs/images/hardware/enclosure-v2.0-exploded.png) · [Archived enclosures](./hardware/archive/enclosure-v1.0/) |
 | Wiring and revisions | [Pinout and power](./docs/wiki/en/Hardware-EN.md) · [Hardware index by revision](./hardware/README.md) |
 
 ## Documentation and development

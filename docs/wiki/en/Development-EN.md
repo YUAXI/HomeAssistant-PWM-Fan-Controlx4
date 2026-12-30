@@ -29,11 +29,13 @@ HomeAssistant-PWM-Fan-Controlx4/
 │       └── archive/{v1.0/{dual-core,single-core}, v2.0/single-core/...}
 ├── hardware/
 │   ├── README.md                   # PCB and enclosure index by board revision
-│   ├── v1.0/{pcb,enclosure}/
-│   └── v2.0/
-│       ├── pcb/                    # EasyEDA project, Gerber and BOM
-│       └── enclosure/              # v2.0 enclosure print kit and project
-│           └── archive/v1.0/       # earlier enclosure for the v2.0 board
+│   ├── v1.0/pcb/                   # v1.0 board
+│   ├── v2.0/
+│   │   ├── pcb/                    # v2.0 board
+│   │   └── enclosure/              # v2.0 enclosure print kit and project
+│   └── archive/enclosure-v1.0/     # earlier enclosures by board revision
+│       ├── for-pcb-v1.0/
+│       └── for-pcb-v2.0/
 └── scripts/                        # Wiki checks and publishing
 ```
 

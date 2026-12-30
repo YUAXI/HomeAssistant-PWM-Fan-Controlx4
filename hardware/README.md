@@ -4,17 +4,24 @@ Choose your **PCB revision** first. The v2.0 board has two enclosure designs. Fo
 
 请先确认**主板版本**。v2.0 主板有两款外壳，新打印建议选外壳 v2.0 打印包。
 
-## Enclosures · 外壳
+## Enclosure v2.0 · 新版外壳
 
-| PCB 主板 | Enclosure 外壳 | Files 文件 |
-|---|---|---|
-| v2.0 | v2.0 | [Print kit 打印包](./v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) · [Full project 完整工程包](./v2.0/enclosure/pwmx4-enclosure-v2.0-project.zip) · [Exploded view 分解图](../docs/images/hardware/enclosure-v2.0-exploded.png) |
-| v2.0 | v1.0 archive 旧版归档 | [STEP 打印件](./v2.0/enclosure/archive/v1.0/print/) · [SolidWorks 源文件](./v2.0/enclosure/archive/v1.0/source/) |
-| v1.0 | Original 原配外壳 | [STEP 打印件](./v1.0/enclosure/print/) · [SolidWorks 源文件](./v1.0/enclosure/source/) |
+[Print kit 打印包](./v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) · [Full project 完整工程包](./v2.0/enclosure/pwmx4-enclosure-v2.0-project.zip) · [Exploded view 分解图](../docs/images/hardware/enclosure-v2.0-exploded.png)
 
-The full project includes the print kit, SolidWorks parts, STEP models and an assembly video. For either older design, keep the entire `source/` folder together when opening `assembly.SLDASM`.
+The full project includes the print kit, SolidWorks parts, STEP models and an assembly video.
 
-完整工程包已包含打印包、SolidWorks 零件、STEP 模型和装配视频。打开旧版装配体 `assembly.SLDASM` 时，请保留对应 `source/` 目录下的全部文件。
+完整工程包已包含打印包、SolidWorks 零件、STEP 模型和装配视频。
+
+## Enclosure v1.0 archive · 旧版外壳归档
+
+| Compatible PCB 适配主板 | Files 文件 |
+|---|---|
+| v1.0 | [STEP 打印件](./archive/enclosure-v1.0/for-pcb-v1.0/print/) · [SolidWorks 源文件](./archive/enclosure-v1.0/for-pcb-v1.0/source/) |
+| v2.0 | [STEP 打印件](./archive/enclosure-v1.0/for-pcb-v2.0/print/) · [SolidWorks 源文件](./archive/enclosure-v1.0/for-pcb-v2.0/source/) |
+
+Keep the entire `source/` folder together when opening `assembly.SLDASM`.
+
+打开旧版装配体 `assembly.SLDASM` 时，请保留对应 `source/` 目录下的全部文件。
 
 ## PCB files · 电路板
 

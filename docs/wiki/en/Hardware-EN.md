@@ -21,7 +21,7 @@ Both revisions share the same MCU and fan circuitry; v2.0 adds a 1-Wire temperat
 | Expansion connector | — | H1: 2.54 4PIN header (5V / GND / GPIO5 / GPIO4) |
 | Temperature firmware | ❌ | ✅ DS18B20 |
 | Radar firmware | ❌ | ✅ LD2402G |
-| Enclosure | [Files for the v1.0 board](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/enclosure) | [v2.0 enclosure print kit](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) |
+| Enclosure | [Files for the v1.0 board](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/archive/enclosure-v1.0/for-pcb-v1.0) | [v2.0 enclosure print kit](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) |
 
 > Buying advice: go straight to **v2.0** for new builds — the hardware already reserves room for temperature and radar expansion. Cooling and fan-control capability are identical on a v1.0 board.
 >
@@ -134,7 +134,7 @@ Both downloads are for the **v2.0 board**. The print kit has everything you need
 
 Start with PETG, a 0.4 mm nozzle and 0.16 mm layers at 100% scale. Print `FitTest/PCB_Test.stl` and `FitTest/Clip_Test.stl` to check board and clip fit. Then print the base and cover in the supplied orientations. The mounting bracket is optional. Print the template at actual size and check the 100 mm reference line before marking the holes.
 
-The [v1.0 enclosure archive](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/archive/v1.0) contains the original case, assembly and PCB model for the v2.0 board. For the v1.0 board, use its [matching enclosure files](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/enclosure).
+The [v1.0 enclosure archive](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/archive/enclosure-v1.0/for-pcb-v2.0) contains the original case, assembly and PCB model for the v2.0 board. For the v1.0 board, use its [matching enclosure files](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/archive/enclosure-v1.0/for-pcb-v1.0).
 
 ## Assembly and thermal design
 

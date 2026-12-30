@@ -21,7 +21,7 @@
 | 扩展接口 | — | H1：2.54 4PIN 排针（5V / GND / GPIO5 / GPIO4） |
 | 温度固件 | ❌ | ✅ DS18B20 |
 | 雷达固件 | ❌ | ✅ LD2402G |
-| 外壳 | [v1.0 主板配套文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/enclosure) | [外壳 v2.0 打印包](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) |
+| 外壳 | [v1.0 主板配套文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/archive/enclosure-v1.0/for-pcb-v1.0) | [外壳 v2.0 打印包](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) |
 
 > 选型建议：新装机直接上 **v2.0**，硬件预留了温度与雷达扩展；v1.0 板子的散热与风扇控制能力完全相同。
 >
@@ -134,7 +134,7 @@ RPM ≈ (4 秒内脉冲数 × 15) × 0.5 = 每分钟脉冲数 ÷ 2
 
 建议使用 PETG、0.4 mm 喷嘴和 0.16 mm 层高，按 100% 比例打印。先用 `FitTest/PCB_Test.stl` 和 `FitTest/Clip_Test.stl` 检查主板定位和卡扣松紧，再按 STL 预设方向打印底座和上盖。无需固定时可省去托架。定位模板按原尺寸打印，使用前核对 100 mm 校验线。
 
-[外壳 v1.0 归档](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/archive/v1.0) 保留了 v2.0 主板的原配外壳、装配体和 PCB 模型。使用 v1.0 主板时，请下载 [v1.0 主板配套文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v1.0/enclosure)。
+[外壳 v1.0 归档](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/archive/enclosure-v1.0/for-pcb-v2.0) 保留了 v2.0 主板的原配外壳、装配体和 PCB 模型。使用 v1.0 主板时，请下载 [v1.0 主板配套文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/archive/enclosure-v1.0/for-pcb-v1.0)。
 
 ## 装配与热设计
 

@@ -31,11 +31,13 @@ HomeAssistant-PWM-Fan-Controlx4/
 │           └── v2.0/single-core/{basic,ds18b20,ds18b20-radar}/config.yaml
 ├── hardware/
 │   ├── README.md                   # 按主板版本查找 PCB 和外壳
-│   ├── v1.0/{pcb,enclosure}/
-│   └── v2.0/
-│       ├── pcb/                    # 立创 EDA 工程、Gerber、BOM
-│       └── enclosure/              # 外壳 v2.0 打印包与工程包
-│           └── archive/v1.0/       # v2.0 主板的旧外壳
+│   ├── v1.0/pcb/                   # v1.0 主板
+│   ├── v2.0/
+│   │   ├── pcb/                    # v2.0 主板
+│   │   └── enclosure/              # 外壳 v2.0 打印包与工程包
+│   └── archive/enclosure-v1.0/     # 旧外壳，按适配主板区分
+│       ├── for-pcb-v1.0/
+│       └── for-pcb-v2.0/
 └── scripts/                        # Wiki 校验与发布
 ```
 
