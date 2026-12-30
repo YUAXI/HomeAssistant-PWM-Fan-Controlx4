@@ -32,12 +32,13 @@ HomeAssistant-PWM-Fan-Controlx4/
 │   ├── v2.0/                       # Current hardware
 │   │   ├── pcb/                    # Board project, Gerber, BOM and STEP
 │   │   └── enclosure/              # Enclosure files
-│   │       ├── cad-project/        # SolidWorks and STEP
+│   │       ├── solidworks/         # Native SolidWorks parts
+│   │       ├── step/               # Individual and assembled STEP models
 │   │       ├── print-files/        # STLs and fitting guide
 │   │       └── assembly-guide/     # Images and video
 │   └── archive/v1.0/               # Archived hardware
 │       ├── pcb/                    # v1.0 board
-│       └── enclosure/              # v1.0 enclosure
+│       └── enclosure/{solidworks,step}/   # v1.0 enclosure
 └── scripts/                        # Wiki checks and publishing
 ```
 

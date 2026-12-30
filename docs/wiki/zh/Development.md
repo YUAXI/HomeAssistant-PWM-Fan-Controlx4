@@ -34,12 +34,13 @@ HomeAssistant-PWM-Fan-Controlx4/
 │   ├── v2.0/                       # 当前硬件
 │   │   ├── pcb/                    # 主板工程、Gerber、BOM 和 STEP
 │   │   └── enclosure/              # 外壳文件
-│   │       ├── cad-project/        # CAD 工程文件
+│   │       ├── solidworks/         # SolidWorks 原生零件
+│   │       ├── step/               # 单件和合装 STEP 模型
 │   │       ├── print-files/        # 打印文件与试装说明
 │   │       └── assembly-guide/     # 装配图与视频
 │   └── archive/v1.0/               # 旧版硬件
 │       ├── pcb/                    # v1.0 主板
-│       └── enclosure/              # v1.0 外壳
+│       └── enclosure/{solidworks,step}/   # v1.0 外壳
 └── scripts/                        # Wiki 校验与发布
 ```
 

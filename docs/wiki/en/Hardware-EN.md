@@ -126,7 +126,8 @@ If the reading is clearly too low or too high, first confirm that the fan output
 | Enclosure v2.0 | Contents |
 |---|---|
 | [Print files](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/print-files) | Base, cover and bracket STLs, two fit tests, an A4 mounting template and a Chinese fitting guide |
-| [CAD project](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/cad-project) | Three SolidWorks parts, individual STEP models and an assembled STEP model |
+| [SolidWorks](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/solidworks) | Native base, cover and bracket parts (`.SLDPRT`) |
+| [STEP](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/step) | Three individual parts and the assembled model `V2.0_Set.step` |
 | [Assembly guide](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/assembly-guide) | Installation images, detail views and an English assembly video |
 
 ![Exploded view of the v2.0 cover, PCB, base and mounting bracket](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/enclosure-v2.0-exploded.png)

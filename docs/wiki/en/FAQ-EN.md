@@ -141,7 +141,7 @@ There is no hard limit; it depends on the Wi-Fi environment and HA load. Keep in
 
 ### Is there a case or finished product for sale?
 
-PCB projects and enclosure files are available for both board revisions. For the v2.0 board, download the [v2.0 enclosure print files or CAD project](Hardware-EN#mechanical-parts). Check the author's announcements for finished product availability.
+PCB projects and enclosure files are available for both board revisions. For the v2.0 board, download the [v2.0 enclosure print files, SolidWorks parts and STEP models](Hardware-EN#mechanical-parts). Check the author's announcements for finished product availability.
 
 ### Can I use it commercially?
 
