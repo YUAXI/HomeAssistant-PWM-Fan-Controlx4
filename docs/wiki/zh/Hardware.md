@@ -21,7 +21,7 @@
 | 扩展接口 | — | H1：2.54 4PIN 排针（5V / GND / GPIO5 / GPIO4） |
 | 温度固件 | ❌ | ✅ DS18B20 |
 | 雷达固件 | ❌ | ✅ LD2402G |
-| 外壳 | [v1.0 主板配套文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/archive/v1.0/enclosure) | [外壳 v2.0 打印包](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) |
+| 外壳 | [v1.0 主板配套文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/archive/v1.0/enclosure) | [外壳 v2.0 打印文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/print-files) |
 
 > 选型建议：新装机直接上 **v2.0**，硬件预留了温度与雷达扩展；v1.0 板子的散热与风扇控制能力完全相同。
 >
@@ -123,16 +123,15 @@ RPM ≈ (4 秒内脉冲数 × 15) × 0.5 = 每分钟脉冲数 ÷ 2
 
 ## 结构件
 
-以下两包均适用于 **v2.0 主板**。只需打印时，下载打印包即可。
-
 | 外壳 v2.0 | 内容 |
-|:-----|:-----|
-| [打印包](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-print.zip) | 底座、上盖和托架的 STL，两个试件、A4 定位模板、安装图和试装说明 |
-| [完整工程包](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/raw/refs/heads/master/hardware/v2.0/enclosure/pwmx4-enclosure-v2.0-project.zip) | 包含打印包全部内容，另有三个 SolidWorks 零件、单件及合装 STEP、更多视图和英文装配视频 |
+|---|---|
+| [打印文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/print-files) | 底座、上盖、托架的 STL，两个试件、A4 定位模板和试装说明 |
+| [CAD 工程文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/cad-project) | 三个 SolidWorks 零件、三个单件 STEP 和合装 STEP |
+| [装配指南](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/assembly-guide) | 安装图、细节视图和英文装配视频 |
 
 ![外壳 v2.0 分解图，从上到下为上盖、主板、底座和托架](https://raw.githubusercontent.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/master/docs/images/hardware/enclosure-v2.0-exploded.png)
 
-建议使用 PETG、0.4 mm 喷嘴和 0.16 mm 层高，按 100% 比例打印。先用 `FitTest/PCB_Test.stl` 和 `FitTest/Clip_Test.stl` 检查主板定位和卡扣松紧，再按 STL 预设方向打印底座和上盖。无需固定时可省去托架。定位模板按原尺寸打印，使用前核对 100 mm 校验线。
+建议使用 PETG、0.4 mm 喷嘴和 0.16 mm 层高，按 100% 比例打印。先用 `print-files/fit-tests/pcb-test.stl` 和 `print-files/fit-tests/clip-test.stl` 检查主板定位和卡扣松紧，再按 STL 预设方向打印底座和上盖。无需固定时可省去托架。定位模板按原尺寸打印，使用前核对 100 mm 校验线。
 
 两版主板原先共用外壳 v1.0。旧版外壳和 v1.0 主板资料均收录在 [v1.0 硬件归档](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/archive/v1.0)。
 

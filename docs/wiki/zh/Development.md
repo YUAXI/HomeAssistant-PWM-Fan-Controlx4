@@ -33,7 +33,10 @@ HomeAssistant-PWM-Fan-Controlx4/
 │   ├── README.md                   # 按主板版本查找 PCB 和外壳
 │   ├── v2.0/                       # 当前硬件
 │   │   ├── pcb/                    # 主板工程、Gerber、BOM 和 STEP
-│   │   └── enclosure/              # 外壳打印包与工程包
+│   │   └── enclosure/              # 外壳文件
+│   │       ├── cad-project/        # CAD 工程文件
+│   │       ├── print-files/        # 打印文件与试装说明
+│   │       └── assembly-guide/     # 装配图与视频
 │   └── archive/v1.0/               # 旧版硬件
 │       ├── pcb/                    # v1.0 主板
 │       └── enclosure/              # v1.0 外壳

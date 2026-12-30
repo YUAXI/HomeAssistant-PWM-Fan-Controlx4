@@ -6,3 +6,7 @@
 *.py      text eol=lf
 *.yaml    text eol=lf
 *.ps1     text eol=crlf
+
+# Preserve CAD export bytes, including the original line endings.
+hardware/v2.0/enclosure/cad-project/*.step binary
+*.stl binary

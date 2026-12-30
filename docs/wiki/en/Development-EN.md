@@ -31,7 +31,10 @@ HomeAssistant-PWM-Fan-Controlx4/
 │   ├── README.md                   # PCB and enclosure index by board revision
 │   ├── v2.0/                       # Current hardware
 │   │   ├── pcb/                    # Board project, Gerber, BOM and STEP
-│   │   └── enclosure/              # Print kit and full project
+│   │   └── enclosure/              # Enclosure files
+│   │       ├── cad-project/        # SolidWorks and STEP
+│   │       ├── print-files/        # STLs and fitting guide
+│   │       └── assembly-guide/     # Images and video
 │   └── archive/v1.0/               # Archived hardware
 │       ├── pcb/                    # v1.0 board
 │       └── enclosure/              # v1.0 enclosure
