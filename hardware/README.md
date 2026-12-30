@@ -13,11 +13,11 @@
 
 | Component 部件 | Files 文件 |
 |---|---|
-| PCB 主板 | [EasyEDA 工程](./archive/v1.0/pcb/pwmx4-pcb-v1.0-easyeda.epro2) · [Gerber 制板文件](./archive/v1.0/pcb/pwmx4-pcb-v1.0-gerber.zip) · [BOM 物料清单](./archive/v1.0/pcb/pwmx4-pcb-v1.0-bom.xlsx) · [STEP 主板模型](./archive/v1.0/enclosure/solidworks/pcb.step) |
+| PCB 主板 | [EasyEDA 工程](./archive/v1.0/pcb/pwmx4-pcb-v1.0-easyeda.epro2) · [Gerber 制板文件](./archive/v1.0/pcb/pwmx4-pcb-v1.0-gerber.zip) · [BOM 物料清单](./archive/v1.0/pcb/pwmx4-pcb-v1.0-bom.xlsx) · [STEP 主板模型](./archive/v1.0/pcb/pwmx4-pcb-v1.0.step) |
 | Enclosure 外壳 | [STEP 打印件](./archive/v1.0/enclosure/step/) · [SolidWorks 工程文件](./archive/v1.0/enclosure/solidworks/) |
 
-Both boards originally used the v1.0 enclosure. Keep the entire `solidworks/` folder together when opening `assembly.SLDASM`.
+Both boards originally used the v1.0 enclosure. If `assembly.SLDASM` asks for `pcb.step`, select `pcb/pwmx4-pcb-v1.0.step` in the v1.0 archive.
 
-两版主板原先共用外壳 v1.0。打开旧版装配体 `assembly.SLDASM` 时，请保留对应 `solidworks/` 目录下的全部文件。
+两版主板原先共用外壳 v1.0。打开旧版装配体 `assembly.SLDASM` 时，如提示缺少 `pcb.step`，请选择 v1.0 归档中的 `pcb/pwmx4-pcb-v1.0.step`。
 
 [Board differences and connector notes](../docs/wiki/en/Hardware-EN.md) · [主板差异与接口说明](../docs/wiki/zh/Hardware.md) · [License 许可协议](./LICENSE)
