@@ -31,20 +31,19 @@ HomeAssistant-PWM-Fan-Controlx4/
 │           └── v2.0/single-core/{basic,ds18b20,ds18b20-radar}/config.yaml
 ├── hardware/
 │   ├── README.md                   # 按主板版本查找 PCB 和外壳
-│   ├── v1.0/pcb/                   # v1.0 主板
-│   ├── v2.0/
-│   │   ├── pcb/                    # v2.0 主板
-│   │   └── enclosure/              # 外壳 v2.0 打印包与工程包
-│   └── archive/enclosure-v1.0/     # 旧外壳，按适配主板区分
-│       ├── for-pcb-v1.0/
-│       └── for-pcb-v2.0/
+│   ├── v2.0/                       # 当前硬件
+│   │   ├── pcb/                    # 主板工程、Gerber、BOM 和 STEP
+│   │   └── enclosure/              # 外壳打印包与工程包
+│   └── archive/v1.0/               # 旧版硬件
+│       ├── pcb/                    # v1.0 主板
+│       └── enclosure/              # v1.0 外壳
 └── scripts/                        # Wiki 校验与发布
 ```
 
 ### 文件命名
 
 - 普通目录和资源文件用小写英文，单词间用连字符。图片按用途放入 `docs/images/` 下的 `hardware/`、`diagrams/`、`screenshots/`、`platforms/` 或 `product/`。有文字的本地化图片在扩展名前加 `-en` 或 `-zh`，如 `ha-device-zh.png`。
-- [硬件下载](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware)按主板版本分目录。下载文件名标明部件、版本和用途，如 `pwmx4-pcb-v2.0-bom.xlsx`。外壳版本独立编号。
+- [硬件下载](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware)按主板版本分目录。下载文件名标明部件、版本和用途，如 `pwmx4-pcb-v2.0-bom.xlsx`。旧版主板和外壳统一放在 `hardware/archive/<版本>/`。
 - 固件按语言、版本、核心类型和功能分目录，入口统一为 `config.yaml`。保留 Wiki 页名、.NET 项目名及 SolidWorks 装配引用的文件名。
 
 ## 配置文件解剖

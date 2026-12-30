@@ -29,20 +29,19 @@ HomeAssistant-PWM-Fan-Controlx4/
 │       └── archive/{v1.0/{dual-core,single-core}, v2.0/single-core/...}
 ├── hardware/
 │   ├── README.md                   # PCB and enclosure index by board revision
-│   ├── v1.0/pcb/                   # v1.0 board
-│   ├── v2.0/
-│   │   ├── pcb/                    # v2.0 board
-│   │   └── enclosure/              # v2.0 enclosure print kit and project
-│   └── archive/enclosure-v1.0/     # earlier enclosures by board revision
-│       ├── for-pcb-v1.0/
-│       └── for-pcb-v2.0/
+│   ├── v2.0/                       # Current hardware
+│   │   ├── pcb/                    # Board project, Gerber, BOM and STEP
+│   │   └── enclosure/              # Print kit and full project
+│   └── archive/v1.0/               # Archived hardware
+│       ├── pcb/                    # v1.0 board
+│       └── enclosure/              # v1.0 enclosure
 └── scripts/                        # Wiki checks and publishing
 ```
 
 ### File naming
 
 - Use lowercase words separated by hyphens for general folders and assets. Group images by purpose under `docs/images/` in `hardware/`, `diagrams/`, `screenshots/`, `platforms/` or `product/`. Add `-en` or `-zh` before the extension for localized images, as in `ha-device-zh.png`.
-- Group [hardware downloads](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware) by board revision. Include the component, version and purpose in each download name, as in `pwmx4-pcb-v2.0-bom.xlsx`. Enclosures have their own revision numbers.
+- Group [hardware downloads](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware) by board revision. Include the component, version and purpose in each download name, as in `pwmx4-pcb-v2.0-bom.xlsx`. Archive older boards and enclosures together under `hardware/archive/<version>/`.
 - Group firmware by language, version, core type and feature set, with `config.yaml` as the entry point. Preserve Wiki page names, .NET project names and filenames referenced by SolidWorks assemblies.
 
 ## Anatomy of a config file
