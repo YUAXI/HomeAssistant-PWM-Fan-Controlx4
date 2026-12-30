@@ -100,15 +100,15 @@
 | v2.0 资料 | 文件 |
 |---|---|
 | PCB 与元件 | [立创 EDA 工程](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-easyeda.epro2) · [Gerber](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-gerber.zip) · [BOM](./hardware/v2.0/pcb/pwmx4-pcb-v2.0-bom.xlsx) · [PCB STEP](./hardware/v2.0/pcb/pwmx4-pcb-v2.0.step) |
-| 外壳 v2.0 | [打印文件与试装说明](./hardware/v2.0/enclosure/print-files/) · [SolidWorks 工程](./hardware/v2.0/enclosure/solidworks/) · [STEP](./hardware/v2.0/enclosure/step/) · [装配图与视频](./hardware/v2.0/enclosure/assembly-guide/) |
+| 外壳 v2.0 | [打印文件与试装说明](./hardware/v2.0/enclosure/print-files/README.zh.md) · [SolidWorks 工程](./hardware/v2.0/enclosure/solidworks/) · [STEP](./hardware/v2.0/enclosure/step/) · [装配图与视频](./hardware/v2.0/enclosure/assembly-guide/) |
 | 外壳图示与归档 | [装配分解图](./docs/images/hardware/enclosure-v2.0-exploded.png) · [v1.0 硬件归档](./hardware/archive/v1.0/) |
-| 接线与版本 | [引脚分配与供电](./docs/wiki/zh/Hardware.md) · [各版本硬件索引](./hardware/README.md) |
+| 接线与版本 | [引脚分配与供电](./docs/wiki/zh/Hardware.md) · [各版本硬件索引](./hardware/README.zh.md) |
 
 ## 文档与开发
 
 - **使用帮助**　[Wiki 首页](./docs/wiki/zh/Home.md) · [常见问题](./docs/wiki/zh/FAQ.md) · [故障排查](./docs/wiki/zh/Troubleshooting.md) · [实体与参数](./docs/wiki/zh/Entities.md)
-- **源码与构建**　[ESPHome 配置](./firmware/README.md) · [FanControl 插件与测试](./fancontrol/) · [开发指南](./docs/wiki/zh/Development.md)
-- **图片索引**　[产品介绍、硬件图示与界面截图](./docs/images/README.md)
+- **源码与构建**　[ESPHome 配置](./firmware/README.zh.md) · [FanControl 插件与测试](./fancontrol/README.zh.md) · [开发指南](./docs/wiki/zh/Development.md)
+- **图片索引**　[产品介绍、硬件图示与界面截图](./docs/images/README.zh.md)
 - **版本记录**　[更新日志](./docs/wiki/zh/Changelog.md) · [发布版本](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/releases)
 
 ## 许可证

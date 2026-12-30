@@ -125,7 +125,7 @@ RPM ≈ (4 秒内脉冲数 × 15) × 0.5 = 每分钟脉冲数 ÷ 2
 
 | 外壳 v2.0 | 内容 |
 |---|---|
-| [打印文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/print-files) | 底座、上盖、托架的 STL，两个试件、A4 定位模板和试装说明 |
+| [打印文件](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/print-files) | 底座、上盖、托架的 STL，两个试件、A4 定位模板和[中文试装说明](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/hardware/v2.0/enclosure/print-files/README.zh.md) |
 | [SolidWorks](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/solidworks) | 底座、上盖和托架的原生零件（`.SLDPRT`） |
 | [STEP](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/step) | 三个单件模型和合装模型 `V2.0_Set.step` |
 | [装配指南](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/tree/master/hardware/v2.0/enclosure/assembly-guide) | 安装图、细节视图和英文装配视频 |

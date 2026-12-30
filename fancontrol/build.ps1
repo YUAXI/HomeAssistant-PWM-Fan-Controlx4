@@ -15,6 +15,7 @@ $files = @(
     (Join-Path $PSScriptRoot 'src/bin/Release/net10.0/FanControl.ESPHome.dll')
     (Join-Path $PSScriptRoot 'FanControl.ESPHome.example.json')
     (Join-Path $PSScriptRoot 'README.md')
+    (Join-Path $PSScriptRoot 'README.zh.md')
     (Join-Path $PSScriptRoot 'LICENSE')
 )
 $zip = Join-Path $dist 'FanControl.ESPHome.zip'

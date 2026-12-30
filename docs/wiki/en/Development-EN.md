@@ -172,7 +172,7 @@ Build output location: `<config dir>/.esphome/build/<node name>/`, e.g. `firmwar
 
 1. Create the directory and write `config.yaml` in **both** `firmware/en/` and `firmware/zh/` (copy the closest variant, then translate the entity names in the Chinese copy). Put it under `vX.Y/dual-core/...` if it is an active dual-core build; anything that must keep `CONFIG_FREERTOS_UNICORE: "y"` goes under `archive/` and is not released;
 2. Add two `name` + `path` rows (`-en` and `-zh`) to `matrix.include` in `.github/workflows/build.yml` — active configs only;
-3. Update the firmware list in `firmware/README.md`.
+3. Update the firmware lists in `firmware/README.md` and `firmware/README.zh.md`.
 4. The tables in [Home](Home-EN), [Firmware](Firmware-EN), and [Entities](Entities-EN) of this Wiki — and the matching Chinese wiki pages.
 
 ## Commits and branches

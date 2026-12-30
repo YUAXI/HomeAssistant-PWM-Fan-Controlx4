@@ -151,4 +151,4 @@ sensor:
 
 ## CI 构建流程
 
-推送到 `master` 或手动触发[发布工作流](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/.github/workflows/build.yml)后，系统编译 3 款固件的中英文版本，检查 6 个应用镜像并按日期发布。同日重复执行会更新同一标签。[完整配置路径](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/firmware/README.md) · [开发指南](Development)
+推送到 `master` 或手动触发[发布工作流](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/.github/workflows/build.yml)后，系统编译 3 款固件的中英文版本，检查 6 个应用镜像并按日期发布。同日重复执行会更新同一标签。[完整配置路径](https://github.com/YUAXI/HomeAssistant-PWM-Fan-Controlx4/blob/master/firmware/README.zh.md) · [开发指南](Development)

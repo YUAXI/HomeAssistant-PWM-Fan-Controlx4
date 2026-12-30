@@ -1,5 +1,7 @@
 # Firmware
 
+**English** · [简体中文](./README.zh.md)
+
 ESPHome configurations for the 4-channel PWM fan controller. **All controllers
 sold after 2026-11-12 use the dual-core design**, so the active firmware is v2.0
 built for dual-core operation. The whole v1.0 line and all single-core v2.0

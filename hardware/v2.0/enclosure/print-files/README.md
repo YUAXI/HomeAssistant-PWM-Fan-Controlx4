@@ -1,59 +1,63 @@
-# PWMx4 V2.0 · 无按键外壳与低托架
+# PWMx4 V2.0 enclosure and low-profile bracket
 
-V2.0 调整了底座、上盖和托架的配合。请配套打印三件，机柜外使用时可省去托架。外壳本体 76.1 × 44.8 × 15.05 mm，装入 3.5 mm 厚的托架后，从背板到盖顶共 18.55 mm。另计胶带、接口和走线空间。
+**English** · [简体中文](./README.zh.md)
 
-[装配分解图](../../../../docs/images/hardware/enclosure-v2.0-exploded.png) · [英文装配视频](../assembly-guide/assembly-en.mp4) · [安装示意图](../assembly-guide/install.png)
+Use the matching V2.0 base, cover and bracket. The bracket is optional for a freestanding unit. The enclosure measures 76.1 × 44.8 × 15.05 mm. The 3.5 mm bracket brings the total depth from the mounting panel to the cover to 18.55 mm. Allow extra space for tape, connectors and cables.
 
-## 先打印试件
+[Exploded view](../../../../docs/images/hardware/enclosure-v2.0-exploded.png) · [Assembly video](../assembly-guide/assembly-en.mp4) · [Mounting diagram](../assembly-guide/install.png)
 
-以下均为毫米。试件和成品使用相同的材料、打印朝向及切片补偿。按 100% 比例打印，建议沿用 PETG、0.4 mm 喷嘴和 0.16 mm 层高。
+## Print the fit tests first
 
-1. [pcb-test.stl](fit-tests/pcb-test.stl) 是按实物尺寸截取的浅框，保留三处定位键和十处板边挡块。断电后对准板槽，轻放 PCB，检查能否平整落座、有无横向晃动。中间镂空仅用于试装。
-2. [clip-test.stl](fit-tests/clip-test.stl) 包含一组卡扣试片，切片预览中从左到右为底座、上盖、托架。将盖子翻回正常朝向，让风扇窗口对着底座没有拆盖凹口的一边。先试两处上盖卡扣，再试托架卡爪。若明显过紧，先清除卡槽余料，检查首层外扩和尺寸补偿。勿硬压或整体缩放。
-3. 两件试样验证局部配合。打印整件后仍需检查翘曲、板厚及扣合手感。
+Use the same material, orientation and slicer compensation for the tests and the final parts. Start with PETG, a 0.4 mm nozzle and 0.16 mm layers. Print at 100% scale. All dimensions below are in millimetres.
 
-## 成品打印
+1. [pcb-test.stl](fit-tests/pcb-test.stl) is a shallow frame with all three locating keys and ten board stops. Disconnect power, align the board slots and lower the PCB gently. Check that it sits flat without lateral play. The open centre is for testing only.
+2. [clip-test.stl](fit-tests/clip-test.stl) contains sections of the base, cover and bracket, from left to right in the slicer. Turn the cover right side up with the fan window facing the edge without removal notches. Test both cover clips, then the bracket claws. If the fit is too tight, clear debris from the slots and check first-layer expansion and dimensional compensation. Avoid forcing the clips or rescaling the parts.
+3. These tests check local fit. Check the finished parts for warping, board thickness and clip engagement.
 
-| 文件 | 摆放方向 |
+## Print the enclosure
+
+| File | Orientation |
 |---|---|
-| [base.stl](base.stl) | 封闭底面朝下 |
-| [cover.stl](cover.stl) | 光滑外表面朝下，卡扣朝上 |
-| [mount.stl](mount.stl) | 背面朝下，四爪朝上 |
+| [base.stl](base.stl) | Closed bottom down |
+| [cover.stl](cover.stl) | Smooth outside face down, clips up |
+| [mount.stl](mount.stl) | Back down, four claws up |
 
-三个 STL 已预设打印方向。切片时检查竖槽之间 0.90 mm 的隔条和托架约 1.51 mm 厚的卡臂是否连续。两条长边各 8 个通风槽，每槽宽 2.15 mm、高 5.20 mm。安装时请为两侧留出通风空间。
+The files already use these orientations. In the slicer preview, check that the 0.90 mm ribs between vents and the approximately 1.51 mm bracket arms print continuously. Each long side has 8 vents measuring 2.15 × 5.20 mm. Leave room for airflow on both sides.
 
-## 配合变化
+## Nominal fit dimensions
 
-| 位置 | 上一轮试制版 | V2.0 |
+| Feature | Previous prototype | V2.0 |
 |---|---:|---:|
-| 3 处 PCB 定位键宽度 | 1.22 | 1.30 |
-| 10 处板边挡块单侧间隙 | 0.12 | 0.08 |
-| 4 处刚性压脚至承台距离 | 1.65 | 1.63 |
-| 4 处软垫座至承台距离 | 1.95 | 1.92 |
-| 上盖主要导向筋单侧间隙 | 0.12 | 0.08 |
-| 上盖卡钩伸入底座内槽的深度 | 0.60 | 0.64 |
-| 上盖卡槽宽度 | 8.54 | 8.42 |
-| 托架卡臂至机身单侧间隙 | 0.13 | 0.09 |
-| 托架卡钩伸入壳体外槽的深度 | 0.57 | 0.61 |
-| 托架卡槽宽度 | 7.30 | 7.22 |
+| Width of the 3 PCB locating keys | 1.22 | 1.30 |
+| Clearance per side at the 10 board stops | 0.12 | 0.08 |
+| Gap from the 4 rigid hold-downs to the support ledge | 1.65 | 1.63 |
+| Gap from the 4 foam pad seats to the support ledge | 1.95 | 1.92 |
+| Clearance per side at the main cover guides | 0.12 | 0.08 |
+| Cover hook engagement in the inner base groove | 0.60 | 0.64 |
+| Cover slot width | 8.54 | 8.42 |
+| Clearance per side between bracket arms and case | 0.13 | 0.09 |
+| Bracket hook engagement in the outer case groove | 0.57 | 0.61 |
+| Bracket slot width | 7.30 | 7.22 |
 
-上表为设计名义值。DC 接口上方采用短导向斜面，保留避让空间。
+A short lead-in above the DC jack provides clearance.
 
-## PCB 与上盖
+## Fit the board and cover
 
-- 板厚模型约 1.586 mm，四个压脚与板面约留 0.044 mm。先不贴泡棉试合，板厚达到或超过 1.63 mm 时先核对实际压脚间距。若板弯、盖缝不匀或无法落座，停止按压并查找顶住的位置。
-- 如板面方向仍有松动，可在 [pads.png](../assembly-guide/pads.png) 橙色位置试贴约 0.4 mm 厚的柔软绝缘单面背胶泡棉，胶面贴塑料。靠风扇侧两片约 2 × 2.5 mm，另一侧两片约 4 × 1.5 mm。垫座到板面空间约 0.334 mm。
-- 上盖对正四个风扇窗口和四周导向筋，交替按下两条长边的卡扣。拆盖时从后侧两处浅凹口用塑料拨片逐一松扣。
-- 温度传感器进线口仍为 11.5 × 3.8 mm，无法同时容纳四根完整的 Ø3 mm 护套线。四个风扇窗口、三个端子螺丝刀孔、Type-C 和 DC 开孔均沿用原尺寸。
+- The model assumes a 1.586 mm PCB with about 0.044 mm clearance under the four hold-downs. Try assembling without foam first. For boards 1.63 mm or thicker, measure the available gap first. If the board bends, the seam is uneven or the cover will not seat, stop and locate the obstruction.
+- If the board still moves vertically, try soft insulating foam about 0.4 mm thick at the [orange pad locations](../assembly-guide/pads.png). Stick the adhesive side to the plastic. Use two 2 × 2.5 mm pieces on the fan side and two 4 × 1.5 mm pieces opposite. The nominal gap is about 0.334 mm.
+- Align the four fan windows and guide ribs. Press the clips alternately along the two long edges. To remove the cover, release the clips one at a time with a plastic pick in the two shallow rear notches.
+- The 11.5 × 3.8 mm sensor opening cannot take four fully jacketed Ø3 mm cables at once. The four fan windows, three terminal screwdriver holes, USB-C and DC openings retain their original dimensions.
 
-## 固定方式
+## Mounting options
 
-- **螺丝固定**。使用两颗 M4、90° 平头沉头螺丝，取代原来的凸头螺丝。两条 4.6 × 12 mm 长孔中心距 44 mm，各可沿长轴调整约 ±3.5 mm。沉头槽开口 9.6 × 17.0 mm。按 100% 原尺寸打印 [mounting-template.svg](mounting-template.svg)，量取 100 mm 校验线后再定位。根据背板选择螺丝长度。装好后用直尺跨过托板，确认螺丝头低于托板接触面。不要在沉头下加平垫，也不要用原凸头螺丝强行压入。
-- **贴胶固定**。托架背面为平板，按 [tape.png](../assembly-guide/tape.png) 橙色位置贴两条 60 × 8 mm 双面泡棉胶或合适的 3M 胶带，两条中心距 31 mm。按胶带说明清洁、压合并等待粘接强度达到要求。把线束单独固定，避免拉扯机身。胶带在实际柜面上的长期承载和温升适应性尚未验证。
-- **装拆**。先固定托架，壳底对正托板，均匀按下，检查四个挂钩是否全部入槽。拆卸时托住外壳，依次轻拨同一长边的两个卡爪，抬起后脱离另一侧。若扣合困难，检查螺丝头、打印翘曲、挂钩下方的支撑和拉丝。
+**Screws.** Use two M4 flat-head screws with 90° countersinks. The 4.6 × 12 mm slots are 44 mm apart centre to centre, with about ±3.5 mm adjustment along each slot. The countersunk recesses measure 9.6 × 17.0 mm. Print the [A4 template](mounting-template.svg) at 100% and measure the 100 mm check line before marking holes. Choose screw length for the panel. Use a straightedge to check that both heads sit below the contact surface. Avoid washers under the heads and do not force raised heads into the recesses.
 
-## 文件与验证
+**Tape.** Apply two 60 × 8 mm strips of double-sided foam tape or suitable 3M tape, 31 mm apart centre to centre, at the [orange locations](../assembly-guide/tape.png). Follow the tape manufacturer's instructions for cleaning, pressure and bonding time. Secure cables separately. Long-term holding strength and heat tolerance on a cabinet surface remain unverified.
 
-[SolidWorks 工程](../solidworks/)包含底座、上盖和托架三个原生零件。[STEP 目录](../step/)包含三个单件模型和[合装模型](../step/V2.0_Set.step)。[装配图和英文视频](../assembly-guide/)可用于核对安装方向。合装 STEP 仅包含三件塑料件。SolidWorks 文件的壳体与限位结构为导入实体，侧边通风孔、上盖窗口和托架通孔各有原生切除特征。
+**Installation and removal.** Secure the bracket first. Align the case and press evenly until all four claws engage. To remove it, support the case, release both claws on one long edge and lift away from the opposite edge. If the clips resist, check for protruding screws, warping, support residue and stringing under the hooks.
 
-三件均已重建为单实体，三个成品 STL 均为封闭网格。已用源 PCB 模型检查静态装配，未发现实体重叠。两条长圆孔分别按中心及 ±3.5 mm 位置核对，90° 沉头螺丝模型头径 8.4 mm、总头高 2.4 mm，头部与壳底约留 0.4 mm。实物卡扣力、使用寿命、贴胶承载和温升仍需试验。
+## Models and checks
+
+The [SolidWorks folder](../solidworks/) contains the base, cover and bracket. The [STEP folder](../step/) includes the individual parts and an [assembled model](../step/V2.0_Set.step) of the three plastic parts only. See the [assembly guide](../assembly-guide/) for orientation. The bodies and stops are imported solids. The side vents, cover windows and bracket holes use native cut features.
+
+Each part rebuilt as one solid and all three production STLs were watertight. Static checks against the original PCB model found no interference. Both slots were checked at the centre and ±3.5 mm. The modelled 90° screw head was 8.4 mm in diameter and 2.4 mm high, leaving about 0.4 mm below the case. Clip force, service life, adhesive load capacity and temperature rise still need physical testing.

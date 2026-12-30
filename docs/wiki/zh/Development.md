@@ -179,7 +179,7 @@ esphome compile firmware/zh/archive/v1.0/dual-core/config.yaml            # v1.0
 
 1. 新建目录并写 `config.yaml`：英文版放 `firmware/en/<版本>/dual-core/<变体>/`（主推），中文版放 `firmware/zh/<版本>/dual-core/<变体>/`，两份只有实体名不同；默认不设置 `CONFIG_FREERTOS_UNICORE`（双核构建）；
 2. `.github/workflows/build.yml` 的 `matrix.include` 各加一行（`-en` 与 `-zh` 两个构建），命名沿用 `<版本>-<变体>-<语言>`（如 `v2.0-ds18b20-radar-zh`）；
-3. 更新 `firmware/README.md` 中的固件列表。
+3. 同步更新 `firmware/README.md` 和 `firmware/README.zh.md` 中的固件列表。
 4. 本 Wiki 的 [首页](Home)、[固件版本](Firmware)、[实体参考](Entities) 里的表格（先改中文页，再同步 `en/` 对应页）。
 
 > 新变体默认只做双核。整个 v1.0 与单核均已归档：若确有老设备需求，配置放到 `firmware/*/archive/...`，**不要**加进 CI 矩阵，也不要在 Release 里发布。
@@ -218,4 +218,4 @@ docs/wiki/
 - 每个页面中英各一份，文件名规则 `<Page>.md` / `<Page>-EN.md`；
 - 页面内图片统一使用 `raw.githubusercontent.com` 绝对地址（GitHub Wiki 不解析仓库相对路径）；
 - 新增页面时同步更新 `zh/_Sidebar.md`、`en/_Sidebar.md` 与 `Home` 的导航表；
-- 发布流程见 `docs/wiki/README.md`（GitHub Wiki 需先在网页端创建首页，之后可用脚本推送）。
+- 发布流程见 `docs/wiki/README.zh.md`（GitHub Wiki 需先在网页端创建首页，之后可用脚本推送）。
