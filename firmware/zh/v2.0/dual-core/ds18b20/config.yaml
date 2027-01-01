@@ -39,6 +39,20 @@ bluetooth_proxy:
 web_server:
   port: 80
 
+# ==========================================
+# 串口命令通道（接收方向）
+# ------------------------------------------
+# 只声明 RX（GPIO3），故意不写 TX：
+#   · UART0 的 TX(GPIO1) 仍然归 logger，日志照旧从这根线输出
+#   · ESPHome 检测到 UART0 已被 logger 占用，会自动改用 UART1 外设，
+#     再通过 ESP32 的 GPIO 矩阵把 RX 路由到 GPIO3
+# 所以「日志出、命令进」可以同时成立，WiFi / 网页 / HA 完全不受影响。
+# ==========================================
+uart:
+  - id: cmd_uart
+    rx_pin: GPIO3
+    baud_rate: 115200
+
 # 1-Wire 单总线
 one_wire:
   - platform: gpio
@@ -377,6 +391,218 @@ interval:
             } else if (v4 >= 0) {
               id(my_fan4).make_call().set_state(true).perform();
               id(my_fan4).make_call().set_speed(v4).perform();
+            }
+          }
+
+  # ==========================================
+  # 串口命令通道（解析方向）
+  # ------------------------------------------
+  # 每 50ms 收一次，按 \n 切行，空格分词，大小写不敏感。
+  #
+  #   ping                 回 PONG
+  #   status               回 S f1=on,30,1012 ...（状态,百分比,转速）
+  #   temps                回 T a=23.5 b=na c=na d=na
+  #   cfg 1                回 C 1 src=1 tmin=30 tmax=50 fmin=0 fmax=100
+  #                              src: 0=未绑定 1..4=温度A..D
+  #   set 1 src 2          温度源改成「温度 B」
+  #   set 1 tmin 35        启控温度改成 35
+  #   set 1 tmax/fmin/fmax 同理
+  #   info                 回 I up=1234 rssi=-74
+  #   f1 30 / f1 on|off    风扇开关与调速
+  #   help                 命令列表
+  #
+  # 回复走 ESP_LOGI，和普通日志混在一起，标签是 [serial]
+  # ==========================================
+  - interval: 50ms
+    then:
+      - lambda: |-
+          static std::string sbuf;
+          while (id(cmd_uart).available() > 0) {
+            uint8_t ch;
+            if (!id(cmd_uart).read_array(&ch, 1)) break;
+            if (ch == '\r') continue;
+            if (ch != '\n') {
+              if (sbuf.size() < 128) sbuf.push_back((char) ch);
+              continue;
+            }
+
+            std::string line = sbuf;
+            sbuf.clear();
+            if (line.empty()) continue;
+
+            // 统一小写，然后按空格切成最多 4 个词
+            for (size_t i = 0; i < line.size(); i++)
+              if (line[i] >= 'A' && line[i] <= 'Z') line[i] = line[i] - 'A' + 'a';
+
+            std::string t[4];
+            int nt = 0;
+            size_t p = 0;
+            while (p < line.size() && nt < 4) {
+              while (p < line.size() && line[p] == ' ') p++;
+              if (p >= line.size()) break;
+              size_t q = line.find(' ', p);
+              if (q == std::string::npos) { t[nt++] = line.substr(p); break; }
+              t[nt++] = line.substr(p, q - p);
+              p = q;
+            }
+            if (nt == 0) continue;
+            const std::string &a = t[0];
+
+            // 温度值转字符串，NAN 打成 na，免得发 nan 过去
+            auto tf = [](float v) -> std::string {
+              if (std::isnan(v)) return std::string("na");
+              char b[16];
+              snprintf(b, sizeof(b), "%.1f", v);
+              return std::string(b);
+            };
+
+            auto parse_int = [](const std::string &s, int &out) -> bool {
+              if (s.empty()) return false;
+              char *end = nullptr;
+              long v = strtol(s.c_str(), &end, 10);
+              if (end == s.c_str() || *end != '\0') return false;
+              out = (int) v;
+              return true;
+            };
+            auto parse_float = [](const std::string &s, float &out) -> bool {
+              if (s.empty()) return false;
+              char *end = nullptr;
+              float v = strtof(s.c_str(), &end);
+              if (end == s.c_str() || *end != '\0' || std::isnan(v) || std::isinf(v)) return false;
+              out = v;
+              return true;
+            };
+
+            if (a == "ping") {
+              ESP_LOGI("serial", "PONG");
+            } else if (a == "help") {
+              ESP_LOGI("serial", "CMD: ping|status|temps|cfg N|set N src|tmin|tmax|fmin|fmax V|info|fN 0-100|on|off");
+            } else if (a == "status") {
+              ESP_LOGI("serial", "S f1=%d,%d,%.0f f2=%d,%d,%.0f f3=%d,%d,%.0f f4=%d,%d,%.0f",
+                       id(my_fan1).state, id(my_fan1).speed, id(fan1_rpm).state,
+                       id(my_fan2).state, id(my_fan2).speed, id(fan2_rpm).state,
+                       id(my_fan3).state, id(my_fan3).speed, id(fan3_rpm).state,
+                       id(my_fan4).state, id(my_fan4).speed, id(fan4_rpm).state);
+            } else if (a == "temps") {
+              char out[96];
+              snprintf(out, sizeof(out), "T a=%s b=%s c=%s d=%s",
+                       tf(id(temp_a).state).c_str(), tf(id(temp_b).state).c_str(),
+                       tf(id(temp_c).state).c_str(), tf(id(temp_d).state).c_str());
+              ESP_LOGI("serial", "%s", out);
+            } else if (a == "info") {
+              char out[80];
+              snprintf(out, sizeof(out), "I up=%.0f rssi=%.0f",
+                       id(uptime_sensor).state, id(wifi_rssi).state);
+              ESP_LOGI("serial", "%s", out);
+            } else if (a == "cfg" && nt >= 2) {
+              int n = atoi(t[1].c_str());
+              esphome::select::Select *psel = nullptr;
+              esphome::number::Number *ptmin = nullptr, *ptmax = nullptr, *pfmin = nullptr, *pfmax = nullptr;
+              switch (n) {
+                case 1: psel = id(f1_source); ptmin = id(f1_t_min); ptmax = id(f1_t_max); pfmin = id(f1_f_min); pfmax = id(f1_f_max); break;
+                case 2: psel = id(f2_source); ptmin = id(f2_t_min); ptmax = id(f2_t_max); pfmin = id(f2_f_min); pfmax = id(f2_f_max); break;
+                case 3: psel = id(f3_source); ptmin = id(f3_t_min); ptmax = id(f3_t_max); pfmin = id(f3_f_min); pfmax = id(f3_f_max); break;
+                case 4: psel = id(f4_source); ptmin = id(f4_t_min); ptmax = id(f4_t_max); pfmin = id(f4_f_min); pfmax = id(f4_f_max); break;
+              }
+              if (psel == nullptr) {
+                ESP_LOGW("serial", "ERR cfg: fan 1-4");
+              } else {
+                auto ai = psel->active_index();
+                char out[128];
+                snprintf(out, sizeof(out), "C %d src=%d tmin=%.0f tmax=%.0f fmin=%.0f fmax=%.0f",
+                         n, ai.has_value() ? (int) *ai : 0,
+                         ptmin->state, ptmax->state, pfmin->state, pfmax->state);
+                ESP_LOGI("serial", "%s", out);
+              }
+            } else if (a == "set" && nt >= 4) {
+              int n = 0;
+              const std::string &key = t[2];
+              if (!parse_int(t[1], n) || n < 1 || n > 4) {
+                ESP_LOGW("serial", "ERR set: fan 1-4");
+              } else if (key == "src") {
+                int idx = 0;
+                if (!parse_int(t[3], idx) || idx < 0 || idx > 4) {
+                  ESP_LOGW("serial", "ERR set %d src: need 0-4", n);
+                } else {
+                  switch (n) {
+                    case 1: id(f1_source).make_call().set_index(idx).perform(); break;
+                    case 2: id(f2_source).make_call().set_index(idx).perform(); break;
+                    case 3: id(f3_source).make_call().set_index(idx).perform(); break;
+                    case 4: id(f4_source).make_call().set_index(idx).perform(); break;
+                  }
+                  ESP_LOGI("serial", "OK set %d src=%d", n, idx);
+                }
+              } else if (key == "tmin" || key == "tmax" || key == "fmin" || key == "fmax") {
+                float v = NAN;
+                if (!parse_float(t[3], v)) {
+                  ESP_LOGW("serial", "ERR set %d %s: bad number", n, key.c_str());
+                } else {
+                  esphome::number::Number *tgt = nullptr;
+                  switch (n) {
+                    case 1:
+                      tgt = (key == "tmin") ? id(f1_t_min) : (key == "tmax") ? id(f1_t_max) : (key == "fmin") ? id(f1_f_min) : id(f1_f_max);
+                      break;
+                    case 2:
+                      tgt = (key == "tmin") ? id(f2_t_min) : (key == "tmax") ? id(f2_t_max) : (key == "fmin") ? id(f2_f_min) : id(f2_f_max);
+                      break;
+                    case 3:
+                      tgt = (key == "tmin") ? id(f3_t_min) : (key == "tmax") ? id(f3_t_max) : (key == "fmin") ? id(f3_f_min) : id(f3_f_max);
+                      break;
+                    case 4:
+                      tgt = (key == "tmin") ? id(f4_t_min) : (key == "tmax") ? id(f4_t_max) : (key == "fmin") ? id(f4_f_min) : id(f4_f_max);
+                      break;
+                  }
+                  if (tgt != nullptr) {
+                    float mn = tgt->traits.get_min_value();
+                    float mx = tgt->traits.get_max_value();
+                    if ((!std::isnan(mn) && v < mn) || (!std::isnan(mx) && v > mx)) {
+                      ESP_LOGW("serial", "ERR set %d %s: range %.0f-%.0f", n, key.c_str(), mn, mx);
+                    } else {
+                      tgt->make_call().set_value(v).perform();
+                      ESP_LOGI("serial", "OK set %d %s=%.0f", n, key.c_str(), v);
+                    }
+                  }
+                }
+              } else {
+                ESP_LOGW("serial", "ERR key: src|tmin|tmax|fmin|fmax");
+              }
+            } else if (a.size() == 2 && a[0] == 'f' && a[1] >= '1' && a[1] <= '4') {
+              int n = a[1] - '0';
+              std::string b = (nt >= 2) ? t[1] : "";
+              auto apply = [&](bool on, int pct) {
+                switch (n) {
+                  case 1: id(my_fan1).make_call().set_state(on).set_speed(pct).perform(); break;
+                  case 2: id(my_fan2).make_call().set_state(on).set_speed(pct).perform(); break;
+                  case 3: id(my_fan3).make_call().set_state(on).set_speed(pct).perform(); break;
+                  case 4: id(my_fan4).make_call().set_state(on).set_speed(pct).perform(); break;
+                }
+              };
+              if (b == "off") {
+                apply(false, 0);
+                ESP_LOGI("serial", "OK f%d=off", n);
+              } else if (b == "on") {
+                apply(true, 100);
+                ESP_LOGI("serial", "OK f%d=100", n);
+              } else if (!b.empty()) {
+                int pct = 0;
+                if (!parse_int(b, pct)) {
+                  ESP_LOGW("serial", "ERR f%d: need 0-100 / on / off", n);
+                } else {
+                  if (pct < 0) pct = 0;
+                  if (pct > 100) pct = 100;
+                  if (pct == 0) {
+                    apply(false, 0);
+                    ESP_LOGI("serial", "OK f%d=off", n);
+                  } else {
+                    apply(true, pct);
+                    ESP_LOGI("serial", "OK f%d=%d", n, pct);
+                  }
+                }
+              } else {
+                ESP_LOGW("serial", "ERR f%d: need 0-100 / on / off", n);
+              }
+            } else {
+              ESP_LOGW("serial", "ERR unknown: %s", line.c_str());
             }
           }
 
